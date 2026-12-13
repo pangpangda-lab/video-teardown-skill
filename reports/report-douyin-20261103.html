@@ -1,0 +1,451 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>「终末地｜我的世界」“用3分钟记录我们的夏天”【儿童节特辑】 · 拉片拆解报告</title>
+<style>
+:root{
+  --canvas:#0d0e12;
+  --surface:#15161c;
+  --surface-2:#1b1d25;
+  --line:#2a2c36;
+  --ink:#eef0f5;
+  --ink-2:#a8adbd;
+  --ink-3:#6f7484;
+  --accent:#ff9ec7;
+  --accent-ink:#2a0f1c;
+  --green:#7ee08a;
+  --blue:#7fb2ff;
+  --amber:#ffc47a;
+  --violet:#b39dff;
+  --radius:14px;
+  --radius-sm:8px;
+  --pad:clamp(16px,4vw,40px);
+  --gap:clamp(14px,2.4vw,26px);
+  --font: system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+  --mono: ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;background:var(--canvas);color:var(--ink);
+  font-family:var(--font);font-size:16px;line-height:1.65;
+  -webkit-font-smoothing:antialiased;overflow-x:hidden;
+}
+body::before{
+  content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
+  background:
+    radial-gradient(680px 380px at 8% -6%, rgba(255,158,199,.13), transparent 70%),
+    radial-gradient(720px 420px at 96% 2%, rgba(126,224,138,.09), transparent 72%);
+}
+.wrap{position:relative;z-index:1;max-width:1180px;margin:0 auto;padding:0 var(--pad) 72px}
+a{color:var(--accent);text-decoration:none;border-bottom:1px solid rgba(255,158,199,.35)}
+a:hover{border-bottom-color:var(--accent)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
+h1,h2,h3{line-height:1.25;letter-spacing:-.01em}
+code,.num{font-family:var(--mono);font-variant-numeric:tabular-nums}
+
+/* ---------- header ---------- */
+header.top{padding:clamp(30px,6vw,60px) 0 0}
+.kicker{
+  display:inline-flex;align-items:center;gap:8px;font-size:12px;letter-spacing:.16em;
+  text-transform:uppercase;color:var(--ink-3);font-weight:600;
+}
+.kicker::before{content:"";width:22px;height:2px;background:var(--accent);border-radius:2px}
+h1{font-size:clamp(27px,5.2vw,46px);margin:14px 0 0;font-weight:800}
+h1 .lite{color:var(--ink-3);font-weight:600}
+.sub{color:var(--ink-2);font-size:clamp(15px,2.2vw,18px);margin:12px 0 0;max-width:60ch}
+.metagrid{
+  display:grid;gap:1px;background:var(--line);border:1px solid var(--line);
+  border-radius:var(--radius);overflow:hidden;margin-top:clamp(22px,3.5vw,34px);
+  grid-template-columns:repeat(auto-fit,minmax(150px,1fr));
+}
+.metagrid div{background:var(--surface);padding:14px 16px}
+.metagrid dt{font-size:11.5px;color:var(--ink-3);letter-spacing:.1em;text-transform:uppercase;margin:0}
+.metagrid dd{margin:4px 0 0;font-size:15px;font-weight:600;word-break:break-word}
+.statrow{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.stat{
+  background:var(--surface-2);border:1px solid var(--line);border-radius:999px;
+  padding:7px 14px;font-size:13.5px;color:var(--ink-2);
+}
+.stat b{color:var(--ink);font-family:var(--mono);font-size:14px}
+
+/* ---------- verdict ---------- */
+.verdict{
+  margin-top:clamp(26px,4vw,40px);border:1px solid rgba(255,158,199,.28);
+  background:linear-gradient(180deg,rgba(255,158,199,.09),rgba(255,158,199,.02));
+  border-radius:var(--radius);padding:clamp(20px,3.4vw,30px);
+}
+.verdict h2{margin:0;font-size:clamp(19px,3vw,25px);font-weight:800}
+.verdict ul{margin:14px 0 0;padding-left:0;list-style:none;display:grid;gap:10px}
+.verdict li{position:relative;padding-left:20px;color:var(--ink-2);font-size:15.5px}
+.verdict li::before{content:"";position:absolute;left:4px;top:.62em;width:6px;height:6px;border-radius:50%;background:var(--accent)}
+
+/* ---------- sections ---------- */
+section{margin-top:clamp(44px,7vw,80px)}
+.shead{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding-bottom:12px}
+.shead h2{margin:0;font-size:clamp(20px,3.4vw,29px);font-weight:800}
+.shead .idx{font-family:var(--mono);font-size:13px;color:var(--accent);letter-spacing:.08em}
+.shead .hint{color:var(--ink-3);font-size:13.5px;margin-left:auto}
+.lede{color:var(--ink-2);font-size:15px;margin:16px 0 0;max-width:74ch}
+
+/* ---------- timeline strip ---------- */
+.strip{margin-top:22px}
+.strip-band{display:flex;height:26px;border-radius:var(--radius-sm);overflow:hidden;border:1px solid var(--line)}
+.strip-band i{
+  display:flex;align-items:center;justify-content:center;font-style:normal;
+  font-size:10.5px;color:#f6e6ee;font-weight:700;overflow:hidden;white-space:nowrap;
+}
+.strip-axis{display:flex;justify-content:space-between;font-family:var(--mono);font-size:11px;color:var(--ink-3);margin-top:6px}
+.strip-shots{display:flex;height:14px;margin-top:8px;border-radius:4px;overflow:hidden;background:var(--surface-2)}
+.strip-shots i{height:100%}
+.legend{display:flex;flex-wrap:wrap;gap:12px;margin-top:14px;font-size:12.5px;color:var(--ink-2)}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.legend b{width:11px;height:11px;border-radius:3px;display:inline-block}
+
+/* ---------- chart ---------- */
+figure{margin:0}
+.chart{margin-top:20px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:clamp(12px,2.4vw,20px)}
+.chart svg{width:100%;height:auto;display:block;overflow:visible}
+figcaption{color:var(--ink-3);font-size:12.5px;margin-top:12px;line-height:1.6}
+
+/* ---------- tables ---------- */
+.tablescroll{
+  margin-top:18px;overflow-x:auto;-webkit-overflow-scrolling:touch;
+  border:1px solid var(--line);border-radius:var(--radius);background:var(--surface);
+}
+table{border-collapse:collapse;width:100%;font-size:14.5px;min-width:520px}
+caption{
+  text-align:left;padding:14px 16px 10px;color:var(--ink-2);font-size:13px;
+  border-bottom:1px solid var(--line);
+}
+th,td{padding:9px 12px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+thead th{
+  position:sticky;top:0;background:var(--surface-2);color:var(--ink-2);
+  font-size:12px;letter-spacing:.06em;text-transform:uppercase;font-weight:700;white-space:nowrap;z-index:1;
+}
+tbody tr:last-child td{border-bottom:none}
+tbody tr:hover td{background:rgba(255,255,255,.02)}
+td.t,th.t{font-family:var(--mono);font-variant-numeric:tabular-nums;white-space:nowrap;color:var(--ink-2)}
+td.i{font-family:var(--mono);color:var(--ink-3);white-space:nowrap}
+.pill{
+  display:inline-block;padding:2px 8px;border-radius:999px;font-size:11.5px;font-weight:700;
+  background:var(--surface-2);border:1px solid var(--line);color:var(--ink-2);white-space:nowrap;
+}
+
+/* ---------- dimension cards ---------- */
+.dims{display:grid;gap:var(--gap);margin-top:22px;grid-template-columns:1fr}
+@media(min-width:900px){.dims{grid-template-columns:1fr 1fr}}
+.dim{
+  background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+  padding:clamp(18px,2.6vw,24px);min-width:0;
+}
+.dim.wide{grid-column:1/-1}
+.dim header{display:flex;align-items:center;gap:10px;margin-bottom:6px}
+.dim .no{
+  font-family:var(--mono);font-size:12px;color:var(--ink-3);border:1px solid var(--line);
+  border-radius:6px;padding:1px 7px;
+}
+.dim h3{margin:0;font-size:17.5px;font-weight:750}
+.dim .tag{margin-left:auto;font-size:11px;color:var(--accent);letter-spacing:.08em;text-transform:uppercase;font-weight:700}
+.findings{margin:12px 0 0;padding:0;list-style:none;display:grid;gap:12px}
+.findings li{display:grid;grid-template-columns:auto 1fr;gap:10px;align-items:start}
+.findings .t{
+  font-family:var(--mono);font-size:11.5px;color:var(--accent);background:rgba(255,158,199,.1);
+  border:1px solid rgba(255,158,199,.25);border-radius:6px;padding:2px 6px;white-space:nowrap;margin-top:2px;
+}
+.findings p{margin:0;color:var(--ink-2);font-size:15.5px;line-height:1.62;min-width:0}
+.findings b{color:var(--ink);font-weight:700}
+
+/* ---------- formulas ---------- */
+.formulas{margin-top:22px;display:grid;gap:var(--gap)}
+.formula{
+  border:1px solid var(--line);border-left:3px solid var(--accent);border-radius:var(--radius);
+  background:var(--surface);padding:clamp(16px,2.4vw,22px);
+}
+.formula h3{margin:0;font-size:16.5px;font-weight:750}
+.formula .detail{margin:10px 0 0;font-size:15.5px;color:var(--ink);line-height:1.65}
+.formula .why{margin:10px 0 0;font-size:14px;color:var(--ink-3);line-height:1.6}
+
+/* ---------- bgm ---------- */
+.bgm{margin-top:22px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:clamp(18px,2.8vw,26px)}
+.bgm .unknown{display:flex;align-items:center;gap:10px;font-size:17px;font-weight:750;color:var(--amber)}
+.bgm .unknown::before{content:"?";display:grid;place-items:center;width:24px;height:24px;border-radius:50%;border:1px solid var(--amber);font-size:13px}
+.kv{display:grid;gap:14px;margin-top:18px;grid-template-columns:1fr}
+@media(min-width:760px){.kv{grid-template-columns:1fr 1fr}}
+.kv h4{margin:0 0 6px;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-3)}
+.kv ul{margin:0;padding-left:18px;color:var(--ink-2);font-size:15px;line-height:1.7}
+.kv li{margin:2px 0}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
+.chips span{
+  font-family:var(--mono);font-size:12.5px;color:var(--green);
+  border:1px solid rgba(126,224,138,.3);background:rgba(126,224,138,.08);
+  border-radius:999px;padding:3px 10px;
+}
+.refs{margin-top:20px;border-top:1px solid var(--line);padding-top:16px}
+.refs li{margin:6px 0}
+.refs .note{color:var(--ink-3);font-size:12.5px}
+
+/* ---------- sources ---------- */
+.sources{margin-top:22px;display:grid;gap:10px}
+.sources a{font-size:14px}
+.method{margin-top:18px;color:var(--ink-3);font-size:13px;line-height:1.75}
+.method ul{margin:8px 0 0;padding-left:18px}
+
+footer{margin-top:clamp(48px,7vw,80px);border-top:1px solid var(--line);padding-top:22px;color:var(--ink-3);font-size:12.5px}
+
+@media(max-width:640px){
+  .strip-band{height:12px}
+  .strip-band i{font-size:0}
+  .findings li{grid-template-columns:1fr;gap:6px}
+  .findings .t{justify-self:start;margin-top:0}
+}
+@media(prefers-reduced-motion:no-preference){
+  .dim,.formula,.verdict{transition:border-color .25s ease}
+}
+@media print{
+  body{background:#fff;color:#111}
+  body::before{display:none}
+  .wrap{max-width:none;padding:0}
+  a{color:#111;border-bottom:none}
+  .tablescroll{overflow:visible;border-color:#ccc}
+  table{min-width:0;font-size:10px}
+  thead th{position:static}
+  section{break-inside:avoid-page;margin-top:22px}
+  .dim,.formula,.bgm,.chart{break-inside:avoid}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="top">
+  <div class="kicker">VIDEO TEARDOWN · 拉片拆解</div>
+  <h1>「终末地｜我的世界」“用3分钟记录我们的夏天”【儿童节特辑】<span class="lite"></span></h1>
+  <p class="sub">明日方舟：终末地 × 我的世界 同人 3D MV｜162 秒｜英文流行摇滚 + 中英双语歌词字幕</p>
+  <dl class="metagrid"><div><dt>平台</dt><dd>抖音</dd></div><div><dt>时长</dt><dd>162.4s</dd></div><div><dt>分辨率</dt><dd>1280×720</dd></div><div><dt>帧率</dt><dd>30 fps</dd></div><div><dt>发布</dt><dd>2026-05-30 11:09</dd></div><div><dt>作者</dt><dd>水霓代子想当欢乐企鹅</dd></div></dl>
+  <div class="statrow"><span class="stat">抖音点赞 <b>19.3万</b></span><span class="stat">评论 <b>3080</b></span><span class="stat">收藏 <b>4.5万</b></span><span class="stat">分享 <b>7.7万</b></span></div>
+  <p class="method">分析源说明：抖音分享页受签名风控限制，无法直接取到可离线逐帧分析的源文件。本次分析使用作者同源 B 站投稿 BV1NbVY6zEk4（标题、封面、时长 162.4 秒三项完全一致），画面左上角带 B 站 UP 主水印，抖音版无水印但画面内容一致。</p>
+</header>
+
+<div class="verdict">
+  <h2>它把“两个游戏拼在一起”做成了“两个人一起过完一个夏天”——162 秒里 126 个镜头，中景占 42.9%，靠人物关系而不是场面撑完全片。</h2>
+  <ul><li>0–27.2 秒用一次坠落 + 一次翻白眼完成“相遇”，把观众拉进来的是<b>狼狈</b>而不是世界观（12.2s 大特写 X 形眼）。</li><li>全片 126 镜、125 个切点，平均镜头 1.29 秒、中位数 1.44 秒；进入副歌后（60.2s 起）切点间隔稳定在 1.70–1.73 秒，约等于 141 BPM 4/4 拍的一小节。</li><li>中景 54 镜（42.9%）远高于特写 21 镜（16.7%），说明这条片子主要靠<b>两人同框的空间关系</b>叙事，不靠表情特写堆情绪。</li><li>色调自己会讲结构：50–60s 明度跌到 0.271（夜戏），100s 冲到 0.466（西瓜/篝火），140s 掉到全片最低 0.232、饱和度仅 0.186（末地），收尾回到 0.378。</li><li>配乐无法识别为已发行曲目：作者自述“包括配乐”是自己还原的，英文歌词有 trynna / got a word in 这类不规范写法，判定为原创或 AI 生成的定制曲，不是引用现成商业歌曲。</li></ul>
+</div>
+
+<section id="structure">
+  <div class="shead"><span class="idx">01 / 结构</span><h2>整体结构</h2><span class="hint">剪辑带 + 段落表</span></div>
+  <p class="lede">先看这条 162 秒的时间是怎么被分掉的：每段占多少秒、承担什么功能。段落边界由切点密度断崖、音乐能量平台变化、场景整体切换三者交叉确认。</p>
+  
+<figure class="strip">
+  <div class="strip-band"><i style="width:16.749%;background:rgba(255,158,199,.26);color:#f2e4ea" title="开场初遇 0–27.2s">开场初遇</i><i style="width:57.266%;background:rgba(255,158,199,.26);color:#f2e4ea" title="日常冒险 27.2–120.2s">日常冒险</i><i style="width:10.530%;background:rgba(255,158,199,.26);color:#f2e4ea" title="下界探索 120.2–137.3s">下界探索</i><i style="width:12.623%;background:rgba(255,158,199,.26);color:#f2e4ea" title="末地决战 137.3–157.8s">末地决战</i><i style="width:2.833%;background:rgba(255,158,199,.26);color:#f2e4ea" title="温馨收尾 157.8–162.4s">温馨收尾</i></div>
+  <div class="strip-axis"><span>0s</span><span>27.0s</span><span>54.0s</span><span>81.0s</span><span>108.0s</span><span>135.0s</span><span>162.0s</span></div>
+  <div class="strip-shots" aria-hidden="true"><i style="width:0.3879%;background:#ff8fb8" title="#0 0s 特写"></i><i style="width:0.7389%;background:#7fb2ff" title="#1 0.63s 全景"></i><i style="width:0.8436%;background:#7fb2ff" title="#2 1.83s 全景"></i><i style="width:1.2931%;background:#ff8fb8" title="#3 3.2s 特写"></i><i style="width:1.0468%;background:#ffc47a" title="#4 5.3s 近景"></i><i style="width:1.0468%;background:#5f9ae0" title="#5 7s 远景"></i><i style="width:0.4495%;background:#ff8fb8" title="#6 8.7s 特写"></i><i style="width:0.0862%;background:#7ee08a" title="#7 9.43s 中景"></i><i style="width:1.6379%;background:#7ee08a" title="#8 9.57s 中景"></i><i style="width:0.9236%;background:#ff9ec7" title="#9 12.2s 大特写"></i><i style="width:1.2562%;background:#5f9ae0" title="#10 13.7s 远景"></i><i style="width:0.8621%;background:#ffc47a" title="#11 15.8s 近景"></i><i style="width:0.3448%;background:#7ee08a" title="#12 17.2s 中景"></i><i style="width:0.2709%;background:#ff8fb8" title="#13 17.7s 特写"></i><i style="width:0.3879%;background:#7ee08a" title="#14 18.2s 中景"></i><i style="width:0.5727%;background:#ff8fb8" title="#15 18.8s 特写"></i><i style="width:0.3325%;background:#ffc47a" title="#16 19.7s 近景"></i><i style="width:0.5727%;background:#7fb2ff" title="#17 20.3s 全景"></i><i style="width:0.7574%;background:#ffc47a" title="#18 21.2s 近景"></i><i style="width:0.3079%;background:#7ee08a" title="#19 22.4s 中景"></i><i style="width:0.3941%;background:#ff8fb8" title="#20 22.9s 特写"></i><i style="width:0.3695%;background:#7ee08a" title="#21 23.6s 中景"></i><i style="width:0.6527%;background:#7ee08a" title="#22 24.2s 中景"></i><i style="width:0.5973%;background:#ffc47a" title="#23 25.2s 近景"></i><i style="width:0.6342%;background:#7ee08a" title="#24 26.2s 中景"></i><i style="width:0.0431%;background:#7fb2ff" title="#25 27.2s 全景"></i><i style="width:0.9852%;background:#7ee08a" title="#26 27.3s 中景"></i><i style="width:1.1084%;background:#ff8fb8" title="#27 28.9s 特写"></i><i style="width:0.9667%;background:#7fb2ff" title="#28 30.7s 全景"></i><i style="width:0.6958%;background:#7fb2ff" title="#29 32.3s 全景"></i><i style="width:0.4741%;background:#7fb2ff" title="#30 33.4s 全景"></i><i style="width:0.0985%;background:#7ee08a" title="#31 34.2s 中景"></i><i style="width:0.8867%;background:#7ee08a" title="#32 34.3s 中景"></i><i style="width:0.3079%;background:#7fb2ff" title="#33 35.8s 全景"></i><i style="width:0.7759%;background:#7ee08a" title="#34 36.3s 中景"></i><i style="width:0.2278%;background:#ff8fb8" title="#35 37.5s 特写"></i><i style="width:0.5357%;background:#ff8fb8" title="#36 37.9s 特写"></i><i style="width:0.3264%;background:#ff8fb8" title="#37 38.8s 特写"></i><i style="width:1.0283%;background:#7ee08a" title="#38 39.3s 中景"></i><i style="width:0.0369%;background:#7ee08a" title="#39 41.0s 中景"></i><i style="width:1.2131%;background:#7ee08a" title="#40 41.0s 中景"></i><i style="width:1.0899%;background:#7fb2ff" title="#41 43.0s 全景"></i><i style="width:1.0222%;background:#ffc47a" title="#42 44.8s 近景"></i><i style="width:0.2094%;background:#7ee08a" title="#43 46.4s 中景"></i><i style="width:0.8374%;background:#7ee08a" title="#44 46.8s 中景"></i><i style="width:1.1084%;background:#7fb2ff" title="#45 48.1s 全景"></i><i style="width:2.0751%;background:#7ee08a" title="#46 49.9s 中景"></i><i style="width:0.6958%;background:#7ee08a" title="#47 53.3s 中景"></i><i style="width:0.3510%;background:#7fb2ff" title="#48 54.4s 全景"></i><i style="width:1.0468%;background:#7fb2ff" title="#49 55.0s 全景"></i><i style="width:1.0653%;background:#7ee08a" title="#50 56.7s 中景"></i><i style="width:1.0714%;background:#ff8fb8" title="#51 58.4s 特写"></i><i style="width:1.0468%;background:#7fb2ff" title="#52 60.2s 全景"></i><i style="width:1.0468%;background:#7ee08a" title="#53 61.9s 中景"></i></div>
+  <div class="legend">
+    <span><b style="background:#ff8fb8"></b>特写</span>
+    <span><b style="background:#ffc47a"></b>近景</span>
+    <span><b style="background:#7ee08a"></b>中景</span>
+    <span><b style="background:#7fb2ff"></b>全景/远景</span>
+    <span><b style="background:#3a3a46"></b>黑场</span>
+  </div>
+  <figcaption>上排：段落划分（宽度按时长）；下排：逐镜剪辑带，每格一个镜头、宽度为镜头时长、颜色为景别。桌面端悬停可看镜号与时间。</figcaption>
+</figure>
+  
+<div class="tablescroll">
+  <table>
+    <caption>段落划分（共 5 段）</caption>
+    <thead><tr><th scope="col">段落</th><th scope="col">起止</th><th scope="col">时长</th><th scope="col">占比</th><th scope="col">功能</th><th scope="col">判读依据 / 内容</th></tr></thead>
+    <tbody><tr><td><b>开场初遇</b></td><td class="t">0–27.2s</td><td class="t">27.2s</td><td class="t">16.7%</td><td><span class="pill">钩子 + 铺垫</span></td><td>坠落 → 翻白眼 → 递方块。27.20–27.45s 用 MC 方块像素遮罩收尾，是全片唯一一次非硬切的段落切换。</td></tr><tr><td><b>日常冒险</b></td><td class="t">27.2–120.2s</td><td class="t">93.0s</td><td class="t">57.3%</td><td><span class="pill">展开</span></td><td>12 个场景轮换：村庄、水下、矿洞、麦田、湖边、雪地、竹林。第 3 个角色（鸭帽小孩）在 70.4s 加入，互动从双人变三人。</td></tr><tr><td><b>下界探索</b></td><td class="t">120.2–137.3s</td><td class="t">17.1s</td><td class="t">10.5%</td><td><span class="pill">转折</span></td><td>120.2s 紫色传送门起，123.5s 落地岩浆。饱和度全片最高（0.560），色调从绿转橙红。136.8s 黑场 0.5 秒硬断。</td></tr><tr><td><b>末地决战</b></td><td class="t">137.3–157.8s</td><td class="t">20.5s</td><td class="t">12.6%</td><td><span class="pill">高潮</span></td><td>明度全片最低 0.232、饱和度最低 0.186。144.3s 第二次黑场 0.5 秒，把决战切成“出发 / 收尾”两半。</td></tr><tr><td><b>温馨收尾</b></td><td class="t">157.8–162.4s</td><td class="t">4.6s</td><td class="t">2.8%</td><td><span class="pill">收尾</span></td><td>157.77s 硬切进白天木屋，粉色生物 + 游戏任务完成 UI（“目前已完成 / 下一任务”），4.06 秒长镜后 161.8s 黑场收。</td></tr></tbody>
+  </table>
+</div>
+</section>
+
+<section id="emotion">
+  <div class="shead"><span class="idx">02 / 情绪</span><h2>情绪曲线</h2><span class="hint">每 10 秒一个采样</span></div>
+  <p class="lede">情绪值不是感觉，是打分：按“事件性质 + 音乐能量 + 剪辑密度”逐点给分，再用画面平均明度做交叉验证——明度骤降处通常是色调转折。</p>
+  
+<figure class="chart">
+  <svg viewBox="0 0 720 300" role="img" aria-labelledby="emo-t emo-d">
+    <title id="emo-t">情绪曲线与画面明度</title>
+    <desc id="emo-d">每 10 秒一个采样点，主曲线为情绪浓度（1-10），虚线为画面平均明度，粉色竖虚线标出关键节点。</desc>
+    <line x1="44" y1="18.0" x2="704" y2="18.0" stroke="#262832" stroke-width="1"/><line x1="44" y1="80.0" x2="704" y2="80.0" stroke="#262832" stroke-width="1"/><line x1="44" y1="142.0" x2="704" y2="142.0" stroke="#262832" stroke-width="1"/><line x1="44" y1="204.0" x2="704" y2="204.0" stroke="#262832" stroke-width="1"/><line x1="44" y1="266.0" x2="704" y2="266.0" stroke="#262832" stroke-width="1"/><text x="44.0" y="286" fill="#6f7484" font-size="11" text-anchor="middle" font-family="ui-monospace,monospace">0s</text><text x="126.5" y="286" fill="#6f7484" font-size="11" text-anchor="middle" font-family="ui-monospace,monospace">20s</text><text x="209.0" y="286" fill="#6f7484" font-size="11" text-anchor="middle" font-family="ui-monospace,monospace">40s</text><text x="291.5" y="286" fill="#6f7484" font-size="11" text-anchor="middle" font-family="ui-monospace,monospace">60s</text><text x="374.0" y="286" fill="#6f7484" font-size="11" text-anchor="middle" font-family="ui-monospace,monospace">80s</text><text x="456.5" y="286" fill="#6f7484" font-size="11" text-anchor="middle" font-family="ui-monospace,monospace">100s</text><text x="539.0" y="286" fill="#6f7484" font-size="11" text-anchor="middle" font-family="ui-monospace,monospace">120s</text><text x="621.5" y="286" fill="#6f7484" font-size="11" text-anchor="middle" font-family="ui-monospace,monospace">140s</text><text x="704.0" y="286" fill="#6f7484" font-size="11" text-anchor="middle" font-family="ui-monospace,monospace">160s</text><polygon points="44,266 44.0,117.2 85.2,92.4 126.5,80.0 167.8,80.0 209.0,92.4 250.2,117.2 291.5,92.4 332.8,80.0 374.0,92.4 415.2,80.0 456.5,67.6 497.8,67.6 539.0,55.2 580.2,67.6 621.5,104.8 662.8,18.0 704.0,42.8 704.0,266" fill="#ff9ec7" opacity="0.12"/><polyline points="44.0,117.2 85.2,92.4 126.5,80.0 167.8,80.0 209.0,92.4 250.2,117.2 291.5,92.4 332.8,80.0 374.0,92.4 415.2,80.0 456.5,67.6 497.8,67.6 539.0,55.2 580.2,67.6 621.5,104.8 662.8,18.0 704.0,42.8" fill="none" stroke="#ff9ec7" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/><circle cx="44.0" cy="117.2" r="3.1" fill="#ff9ec7"/><text x="44.0" y="108.2" fill="#ff9ec7" font-size="10.5" text-anchor="middle" font-family="ui-monospace,monospace">6</text><circle cx="85.2" cy="92.4" r="3.1" fill="#ff9ec7"/><text x="85.2" y="83.4" fill="#ff9ec7" font-size="10.5" text-anchor="middle" font-family="ui-monospace,monospace">7</text><circle cx="126.5" cy="80.0" r="3.1" fill="#ff9ec7"/><text x="126.5" y="71.0" fill="#ff9ec7" font-size="10.5" text-anchor="middle" font-family="ui-monospace,monospace">7.5</text><circle cx="167.8" cy="80.0" r="3.1" fill="#ff9ec7"/><text x="167.8" y="71.0" fill="#ff9ec7" font-size="10.5" text-anchor="middle" font-family="ui-monospace,monospace">7.5</text><circle cx="209.0" cy="92.4" r="3.1" fill="#ff9ec7"/><text x="209.0" y="83.4" fill="#ff9ec7" font-size="10.5" text-anchor="middle" font-family="ui-monospace,monospace">7</text><circle cx="250.2" cy="117.2" r="3.1" fill="#ff9ec7"/><text x="250.2" y="108.2" fill="#ff9ec7" font-size="10.5" text-anchor="middle" font-family="ui-monospace,monospace">6</text><circle cx="291.5" cy="92.4" r="3.1" fill="#ff9ec7"/><text x="291.5" y="83.4" fill="#ff9ec7" font-size="10.5" text-anchor="middle" font-family="ui-monospace,monospace">7</text><circle cx="332.8" cy="80.0" r="3.1" fill="#ff9ec7"/><text x="332.8" y="71.0" fill="#ff9ec7" font-size="10.5" text-anchor="middle" font-family="ui-monospace,monospace">7.5</text><circle cx="374.0" cy="92.4" r="3.1" fill="#ff9ec7"/><text x="374.0" y="83.4" fill="#ff9ec7" font-size="10.5" text-anchor="middle" font-family="ui-monospace,monospace">7</text><circle cx="415.2" cy="80.0" r="3.1" fill="#ff9ec7"/><text x="415.2" y="71.0" fill="#ff9ec7" font-size="10.5" text-anchor="middle" font-family="ui-monospace,monospace">7.5</text><circle cx="456.5" cy="67.6" r="3.1" fill="#ff9ec7"/><text x="456.5" y="58.6" fill="#ff9ec7" font-size="10.5" text-anchor="middle" font-family="ui-monospace,monospace">8</text><circle cx="497.8" cy="67.6" r="3.1" fill="#ff9ec7"/><text x="497.8" y="58.6" fill="#ff9ec7" font-size="10.5" text-anchor="middle" font-family="ui-monospace,monospace">8</text><circle cx="539.0" cy="55.2" r="3.1" fill="#ff9ec7"/><text x="539.0" y="46.2" fill="#ff9ec7" font-size="10.5" text-anchor="middle" font-family="ui-monospace,monospace">8.5</text><circle cx="580.2" cy="67.6" r="3.1" fill="#ff9ec7"/><text x="580.2" y="58.6" fill="#ff9ec7" font-size="10.5" text-anchor="middle" font-family="ui-monospace,monospace">8</text><circle cx="621.5" cy="104.8" r="3.1" fill="#ff9ec7"/><text x="621.5" y="95.8" fill="#ff9ec7" font-size="10.5" text-anchor="middle" font-family="ui-monospace,monospace">6.5</text><circle cx="662.8" cy="18.0" r="3.1" fill="#ff9ec7"/><text x="662.8" y="9.0" fill="#ff9ec7" font-size="10.5" text-anchor="middle" font-family="ui-monospace,monospace">10</text><circle cx="704.0" cy="42.8" r="3.1" fill="#ff9ec7"/><text x="704.0" y="33.8" fill="#ff9ec7" font-size="10.5" text-anchor="middle" font-family="ui-monospace,monospace">9</text><polyline points="44.0,89.9 85.2,118.4 126.5,119.7 167.8,106.0 209.0,127.9 250.2,154.0 291.5,106.0 332.8,122.6 374.0,100.3 415.2,103.6 456.5,73.4 497.8,88.7 539.0,137.9 580.2,146.5 621.5,170.1 662.8,142.4 704.0,109.8" fill="none" stroke="#7ee08a" stroke-width="1.8" stroke-dasharray="5 4" stroke-linejoin="round" stroke-linecap="round"/><circle cx="44.0" cy="89.9" r="2.2" fill="#7ee08a"/><circle cx="85.2" cy="118.4" r="2.2" fill="#7ee08a"/><circle cx="126.5" cy="119.7" r="2.2" fill="#7ee08a"/><circle cx="167.8" cy="106.0" r="2.2" fill="#7ee08a"/><circle cx="209.0" cy="127.9" r="2.2" fill="#7ee08a"/><circle cx="250.2" cy="154.0" r="2.2" fill="#7ee08a"/><circle cx="291.5" cy="106.0" r="2.2" fill="#7ee08a"/><circle cx="332.8" cy="122.6" r="2.2" fill="#7ee08a"/><circle cx="374.0" cy="100.3" r="2.2" fill="#7ee08a"/><circle cx="415.2" cy="103.6" r="2.2" fill="#7ee08a"/><circle cx="456.5" cy="73.4" r="2.2" fill="#7ee08a"/><circle cx="497.8" cy="88.7" r="2.2" fill="#7ee08a"/><circle cx="539.0" cy="137.9" r="2.2" fill="#7ee08a"/><circle cx="580.2" cy="146.5" r="2.2" fill="#7ee08a"/><circle cx="621.5" cy="170.1" r="2.2" fill="#7ee08a"/><circle cx="662.8" cy="142.4" r="2.2" fill="#7ee08a"/><circle cx="704.0" cy="109.8" r="2.2" fill="#7ee08a"/><line x1="149.6" y1="18" x2="149.6" y2="266" stroke="#ff9ec7" stroke-width="1" stroke-dasharray="2 4" opacity=".55"/><text x="149.6" y="13" fill="#ff9ec7" font-size="10" text-anchor="middle" font-family="ui-monospace,monospace">27.2s</text><line x1="203.2" y1="18" x2="203.2" y2="266" stroke="#ff9ec7" stroke-width="1" stroke-dasharray="2 4" opacity=".55"/><text x="203.2" y="13" fill="#ff9ec7" font-size="10" text-anchor="middle" font-family="ui-monospace,monospace">41.0s</text><line x1="575.1" y1="18" x2="575.1" y2="266" stroke="#ff9ec7" stroke-width="1" stroke-dasharray="2 4" opacity=".55"/><text x="575.1" y="13" fill="#ff9ec7" font-size="10" text-anchor="middle" font-family="ui-monospace,monospace">136.8s</text><line x1="604.2" y1="18" x2="604.2" y2="266" stroke="#ff9ec7" stroke-width="1" stroke-dasharray="2 4" opacity=".55"/><text x="604.2" y="13" fill="#ff9ec7" font-size="10" text-anchor="middle" font-family="ui-monospace,monospace">144.3s</text><line x1="656.6" y1="18" x2="656.6" y2="266" stroke="#ff9ec7" stroke-width="1" stroke-dasharray="2 4" opacity=".55"/><text x="656.6" y="13" fill="#ff9ec7" font-size="10" text-anchor="middle" font-family="ui-monospace,monospace">157.8s</text><text x="36" y="22.0" fill="#6f7484" font-size="10.5" text-anchor="end" font-family="ui-monospace,monospace">10</text><text x="36" y="84.0" fill="#6f7484" font-size="10.5" text-anchor="end" font-family="ui-monospace,monospace">7.5</text><text x="36" y="146.0" fill="#6f7484" font-size="10.5" text-anchor="end" font-family="ui-monospace,monospace">5</text><text x="36" y="208.0" fill="#6f7484" font-size="10.5" text-anchor="end" font-family="ui-monospace,monospace">2.5</text><text x="36" y="270.0" fill="#6f7484" font-size="10.5" text-anchor="end" font-family="ui-monospace,monospace">0</text>
+  </svg>
+  <div class="legend"><span><b style="background:#ff9ec7"></b>情绪浓度/10</span><span><b style="background:#7ee08a"></b>画面明度</span></div>
+  <figcaption>情绪浓度按“事件性质 + 音乐能量 + 剪辑密度”逐点打分（1=平淡，10=情绪最高点）；画面明度为逐秒平均亮度，用于交叉验证色调走向。两处低谷（50s 夜戏 0.271、140s 末地 0.232）都不是情绪低点，而是为 100s 与 150s 两个高点蓄力。</figcaption>
+</figure>
+</section>
+
+<section id="shots">
+  <div class="shead"><span class="idx">03 / 分镜</span><h2>分镜表</h2><span class="hint">前 60 秒逐镜</span></div>
+  <p class="lede">景别按“人物占画面高度比例”判定；运镜按“首/中/末帧构图差异”判定，单帧不作数。表格可左右滑动。</p>
+  
+<div class="tablescroll">
+  <table>
+    <caption>分镜表 · 0–63.6s 逐镜（共 54 镜，完整覆盖前 60 秒）</caption>
+    <thead><tr><th scope="col">镜</th><th scope="col">入点</th><th scope="col">时长</th><th scope="col">景别</th><th scope="col">运镜</th><th scope="col">画面内容</th></tr></thead>
+    <tbody><tr><td class="i">0</td><td class="t">0</td><td class="t">0.63</td><td><span class="pill" style="border-color:#ff8fb8;color:#ff8fb8">特写</span></td><td>固定</td><td>绿发女孩俯卧在 MC 草方块上，只拍背影与肩线，背景是樱花方块林</td></tr><tr><td class="i">1</td><td class="t">0.63</td><td class="t">1.20</td><td><span class="pill" style="border-color:#7fb2ff;color:#7fb2ff">全景</span></td><td>固定</td><td>少女在空中张开四肢坠落，白云与蓝天占满画面</td></tr><tr><td class="i">2</td><td class="t">1.83</td><td class="t">1.37</td><td><span class="pill" style="border-color:#7fb2ff;color:#7fb2ff">全景</span></td><td>固定</td><td>落地跪姿，方块樱花林 + 草地，人物只占画面高度约 15%</td></tr><tr><td class="i">3</td><td class="t">3.2</td><td class="t">2.10</td><td><span class="pill" style="border-color:#ff8fb8;color:#ff8fb8">特写</span></td><td>固定</td><td>面朝下趴在草地上，草叶做前景遮挡，只拍背与腿</td></tr><tr><td class="i">4</td><td class="t">5.3</td><td class="t">1.70</td><td><span class="pill" style="border-color:#ffc47a;color:#ffc47a">近景</span></td><td>缓推 + 仰角</td><td>撑起上半身抬头，脸部入画，光从右上方打</td></tr><tr><td class="i">5</td><td class="t">7</td><td class="t">1.70</td><td><span class="pill" style="border-color:#5f9ae0;color:#5f9ae0">远景</span></td><td>固定</td><td>体积光从云缝射下，人物缩到画面高度 8% 以下</td></tr><tr><td class="i">6</td><td class="t">8.7</td><td class="t">0.73</td><td><span class="pill" style="border-color:#ff8fb8;color:#ff8fb8">特写</span></td><td>固定</td><td>双手伸向镜头，掌心的像素小方块发光</td></tr><tr><td class="i">7</td><td class="t">9.43</td><td class="t">0.14</td><td><span class="pill" style="border-color:#7ee08a;color:#7ee08a">中景</span></td><td>固定</td><td>两人仰躺草地上，鹿角蓝衣女孩俯身入画（0.14 秒过渡镜）</td></tr><tr><td class="i">8</td><td class="t">9.57</td><td class="t">2.66</td><td><span class="pill" style="border-color:#7ee08a;color:#7ee08a">中景</span></td><td>缓推</td><td>鹿角女孩俯身查看，绿发女孩倒地翻白眼，字幕压右下</td></tr><tr><td class="i">9</td><td class="t">12.2</td><td class="t">1.50</td><td><span class="pill" style="border-color:#ff9ec7;color:#ff9ec7">大特写</span></td><td>固定</td><td>脸部占满画面，X 形眼睛 + 嘴角口水，左侧叠“小管和”大字</td></tr><tr><td class="i">10</td><td class="t">13.7</td><td class="t">2.04</td><td><span class="pill" style="border-color:#5f9ae0;color:#5f9ae0">远景</span></td><td>横移</td><td>樱花方块林全景，两人一高一低，人物占画面高度不到 10%</td></tr><tr><td class="i">11</td><td class="t">15.8</td><td class="t">1.40</td><td><span class="pill" style="border-color:#ffc47a;color:#ffc47a">近景</span></td><td>过肩</td><td>绿发女孩正脸对镜，前景是蓝衣女孩的肩背</td></tr><tr><td class="i">12</td><td class="t">17.2</td><td class="t">0.56</td><td><span class="pill" style="border-color:#7ee08a;color:#7ee08a">中景</span></td><td>固定</td><td>两人蹲在工作台两侧，工作台占前景 1/3</td></tr><tr><td class="i">13</td><td class="t">17.7</td><td class="t">0.44</td><td><span class="pill" style="border-color:#ff8fb8;color:#ff8fb8">特写</span></td><td>俯拍</td><td>手把方块按进工作台，只有手与桌面</td></tr><tr><td class="i">14</td><td class="t">18.2</td><td class="t">0.63</td><td><span class="pill" style="border-color:#7ee08a;color:#7ee08a">中景</span></td><td>固定</td><td>两人并排，工作台与成品在画面前景</td></tr><tr><td class="i">15</td><td class="t">18.8</td><td class="t">0.93</td><td><span class="pill" style="border-color:#ff8fb8;color:#ff8fb8">特写</span></td><td>俯拍</td><td>工作台上的成品：像素小雕像</td></tr><tr><td class="i">16</td><td class="t">19.7</td><td class="t">0.54</td><td><span class="pill" style="border-color:#ffc47a;color:#ffc47a">近景</span></td><td>固定</td><td>两张脸并排看向镜头，视线同向</td></tr><tr><td class="i">17</td><td class="t">20.3</td><td class="t">0.93</td><td><span class="pill" style="border-color:#7fb2ff;color:#7fb2ff">全景</span></td><td>低角度仰拍</td><td>两人站立全身，逆光，天空占画面上半</td></tr><tr><td class="i">18</td><td class="t">21.2</td><td class="t">1.23</td><td><span class="pill" style="border-color:#ffc47a;color:#ffc47a">近景</span></td><td>固定</td><td>蓝衣女孩正脸，头发被风带动</td></tr><tr><td class="i">19</td><td class="t">22.4</td><td class="t">0.50</td><td><span class="pill" style="border-color:#7ee08a;color:#7ee08a">中景</span></td><td>固定</td><td>绿发女孩扛金镐，前景是蓝衣女孩背影</td></tr><tr><td class="i">20</td><td class="t">22.9</td><td class="t">0.64</td><td><span class="pill" style="border-color:#ff8fb8;color:#ff8fb8">特写</span></td><td>低角度仰拍</td><td>举起方块，背景是纯蓝天，方块边缘被光打出轮廓</td></tr><tr><td class="i">21</td><td class="t">23.6</td><td class="t">0.60</td><td><span class="pill" style="border-color:#7ee08a;color:#7ee08a">中景</span></td><td>固定</td><td>扛镐对峙，两人一正一背</td></tr><tr><td class="i">22</td><td class="t">24.2</td><td class="t">1.06</td><td><span class="pill" style="border-color:#7ee08a;color:#7ee08a">中景</span></td><td>固定</td><td>同构图延续，手臂动作变化，字幕换行</td></tr><tr><td class="i">23</td><td class="t">25.2</td><td class="t">0.97</td><td><span class="pill" style="border-color:#ffc47a;color:#ffc47a">近景</span></td><td>固定</td><td>蓝衣女孩微笑正脸，浅景深</td></tr><tr><td class="i">24</td><td class="t">26.2</td><td class="t">1.03</td><td><span class="pill" style="border-color:#7ee08a;color:#7ee08a">中景</span></td><td>固定</td><td>第一人称视角，手掌伸向对方</td></tr><tr><td class="i">25</td><td class="t">27.2</td><td class="t">0.07</td><td><span class="pill" style="border-color:#7fb2ff;color:#7fb2ff">全景</span></td><td>固定</td><td>樱花林全景被粉绿像素方块逐格覆盖（遮罩转场帧，0.07 秒）</td></tr><tr><td class="i">26</td><td class="t">27.3</td><td class="t">1.60</td><td><span class="pill" style="border-color:#7ee08a;color:#7ee08a">中景</span></td><td>固定</td><td>蓝衣女孩蹲着看白色方块小羊，前景是木栅栏</td></tr><tr><td class="i">27</td><td class="t">28.9</td><td class="t">1.80</td><td><span class="pill" style="border-color:#ff8fb8;color:#ff8fb8">特写</span></td><td>固定</td><td>室内木屋，俯拍身体局部，窗光切成硬边光斑</td></tr><tr><td class="i">28</td><td class="t">30.7</td><td class="t">1.57</td><td><span class="pill" style="border-color:#7fb2ff;color:#7fb2ff">全景</span></td><td>固定</td><td>MC 村庄街道，绿发女孩双手捧绿宝石，蓝衣女孩站旁</td></tr><tr><td class="i">29</td><td class="t">32.3</td><td class="t">1.13</td><td><span class="pill" style="border-color:#7fb2ff;color:#7fb2ff">全景</span></td><td>横移</td><td>抱着人走过，方块房屋与村民 NPC 做背景</td></tr><tr><td class="i">30</td><td class="t">33.4</td><td class="t">0.77</td><td><span class="pill" style="border-color:#7fb2ff;color:#7fb2ff">全景</span></td><td>固定</td><td>水下，两人并排游动，方块水有折射光斑</td></tr><tr><td class="i">31</td><td class="t">34.2</td><td class="t">0.16</td><td><span class="pill" style="border-color:#7ee08a;color:#7ee08a">中景</span></td><td>固定</td><td>岸边，蓝衣女孩坐着，绿发女孩嘴里喷出水柱（0.16 秒）</td></tr><tr><td class="i">32</td><td class="t">34.3</td><td class="t">1.44</td><td><span class="pill" style="border-color:#7ee08a;color:#7ee08a">中景</span></td><td>固定</td><td>同构图延续，水柱持续，字幕压右下</td></tr><tr><td class="i">33</td><td class="t">35.8</td><td class="t">0.50</td><td><span class="pill" style="border-color:#7fb2ff;color:#7fb2ff">全景</span></td><td>低角度</td><td>手持木镐挥向石方块，方块碎裂粒子飞散</td></tr><tr><td class="i">34</td><td class="t">36.3</td><td class="t">1.26</td><td><span class="pill" style="border-color:#7ee08a;color:#7ee08a">中景</span></td><td>固定</td><td>两人同框，一块方块悬在两人中间</td></tr><tr><td class="i">35</td><td class="t">37.5</td><td class="t">0.37</td><td><span class="pill" style="border-color:#ff8fb8;color:#ff8fb8">特写</span></td><td>固定</td><td>双手举护目镜，画面左右对称</td></tr><tr><td class="i">36</td><td class="t">37.9</td><td class="t">0.87</td><td><span class="pill" style="border-color:#ff8fb8;color:#ff8fb8">特写</span></td><td>固定</td><td>护目镜镜片反射出风景，人物只留半张脸</td></tr><tr><td class="i">37</td><td class="t">38.8</td><td class="t">0.53</td><td><span class="pill" style="border-color:#ff8fb8;color:#ff8fb8">特写</span></td><td>俯拍</td><td>手在工作台上摆煤炭与黑石，工作台纹理清晰</td></tr><tr><td class="i">38</td><td class="t">39.3</td><td class="t">1.67</td><td><span class="pill" style="border-color:#7ee08a;color:#7ee08a">中景</span></td><td>固定</td><td>蓝衣女孩站在山景前，逆光，长发边缘发亮</td></tr><tr><td class="i">39</td><td class="t">41.0</td><td class="t">0.06</td><td><span class="pill" style="border-color:#7ee08a;color:#7ee08a">中景</span></td><td>固定</td><td>夜间，两人吃蛋糕（0.06 秒频闪切第一帧）</td></tr><tr><td class="i">40</td><td class="t">41.0</td><td class="t">1.97</td><td><span class="pill" style="border-color:#7ee08a;color:#7ee08a">中景</span></td><td>固定</td><td>同构图延续，桌上蛋糕块发光，字幕重复副歌句</td></tr><tr><td class="i">41</td><td class="t">43.0</td><td class="t">1.77</td><td><span class="pill" style="border-color:#7fb2ff;color:#7fb2ff">全景</span></td><td>固定</td><td>骑在方块上，村民 NPC 与红花做前景</td></tr><tr><td class="i">42</td><td class="t">44.8</td><td class="t">1.66</td><td><span class="pill" style="border-color:#ffc47a;color:#ffc47a">近景</span></td><td>固定</td><td>两人侧脸并排，羊群在背景虚化</td></tr><tr><td class="i">43</td><td class="t">46.4</td><td class="t">0.34</td><td><span class="pill" style="border-color:#7ee08a;color:#7ee08a">中景</span></td><td>固定</td><td>女孩站在木格门前，门框占画面 1/3</td></tr><tr><td class="i">44</td><td class="t">46.8</td><td class="t">1.36</td><td><span class="pill" style="border-color:#7ee08a;color:#7ee08a">中景</span></td><td>固定</td><td>女孩指向红床，室内暖光</td></tr><tr><td class="i">45</td><td class="t">48.1</td><td class="t">1.80</td><td><span class="pill" style="border-color:#7fb2ff;color:#7fb2ff">全景</span></td><td>固定</td><td>木门与白色骷髅状生物，夜间冷光</td></tr><tr><td class="i">46</td><td class="t">49.9</td><td class="t">3.37</td><td><span class="pill" style="border-color:#7ee08a;color:#7ee08a">中景</span></td><td>固定</td><td>夜间，绿发女孩抱着苦力怕方块，蓝衣女孩在其身后（3.37 秒长镜）</td></tr><tr><td class="i">47</td><td class="t">53.3</td><td class="t">1.13</td><td><span class="pill" style="border-color:#7ee08a;color:#7ee08a">中景</span></td><td>固定</td><td>夜间村庄，蓝衣女孩趴地，绿发女孩惊讶张嘴</td></tr><tr><td class="i">48</td><td class="t">54.4</td><td class="t">0.57</td><td><span class="pill" style="border-color:#7fb2ff;color:#7fb2ff">全景</span></td><td>固定</td><td>逆光光束中两人腾空，画面只留剪影</td></tr><tr><td class="i">49</td><td class="t">55.0</td><td class="t">1.70</td><td><span class="pill" style="border-color:#7fb2ff;color:#7fb2ff">全景</span></td><td>固定</td><td>麦田收割，水壶浇水，麦穗成排</td></tr><tr><td class="i">50</td><td class="t">56.7</td><td class="t">1.73</td><td><span class="pill" style="border-color:#7ee08a;color:#7ee08a">中景</span></td><td>固定</td><td>石墙前，白色方块生物（狼/羊）与两人同框</td></tr><tr><td class="i">51</td><td class="t">58.4</td><td class="t">1.74</td><td><span class="pill" style="border-color:#ff8fb8;color:#ff8fb8">特写</span></td><td>固定</td><td>咬面包，一只蜜蜂从画面右上飞过</td></tr><tr><td class="i">52</td><td class="t">60.2</td><td class="t">1.70</td><td><span class="pill" style="border-color:#7fb2ff;color:#7fb2ff">全景</span></td><td>缓推</td><td>湖边两人钓鱼，木椅与水面反射，1.7 秒内主体占比增大</td></tr><tr><td class="i">53</td><td class="t">61.9</td><td class="t">1.70</td><td><span class="pill" style="border-color:#7ee08a;color:#7ee08a">中景</span></td><td>固定</td><td>灯笼下两人对坐，桌上有红杯，暖光</td></tr></tbody>
+  </table>
+</div>
+  
+<div class="tablescroll">
+  <table>
+    <caption>其余段落按段落概括（逐镜明细见上表之外的部分未逐一列出，原因见方法说明）</caption>
+    <thead><tr><th scope="col">区间 / 镜号</th><th scope="col">段落概括</th></tr></thead>
+    <tbody><tr><td class="t">63.6–79.0s（第 54–65 镜）</td><td>盖房与养小鸡：63.6s 手部特写啃面包 → 67.0s 木屋全景（缓推 + 主体入画）→ 68.7s 抱小鸡 → 70.4s 鸭帽小孩从栅栏后探头（第三个角色登场）→ 75.6s 举金镐与金锭 → 77.3s 洞穴蓝光 → 79.0s 三人举钻石。段落功能：把双人关系扩成三人小队。</td></tr><tr><td class="t">79.0–99.6s（第 65–78 镜）</td><td>村庄与 TNT 喜剧段：80.5s 水边、82.0s 紫袍村民、83.7s 麦田、85.5s 三人举 TNT、87.6s TNT 特写、89.0s 摸头、90.7s 蘑菇牛 + 钻石剑、92.3s 山景木台、94.4s 三人合影、96.0s 吃胡萝卜、97.9s 猪。此段切点密度从 6 次/10s 起，是笑点最密的一段。</td></tr><tr><td class="t">99.6–120.2s（第 78–95 镜）</td><td>矿车 → 西瓜 → 篝火 → 雪地：99.6s 矿车低角度、101.3s 岩浆红光、102.9s 与 103.0s 西瓜双特写、104.7s 篝火三人、106.4s 室内蓝鹦鹉、108.1s 美西螈特写、109.7–110.0s 竹林四连频闪切、113.3s 雪地新角色（猫耳白帽）、116.0s 雪地四人举臂、118.4s 木筏。明度在此段冲到全片最高 0.466。</td></tr><tr><td class="t">120.2–137.3s（第 96–108 镜）</td><td>下界段：120.2s 紫色传送门 + 城市远景、121.7s 门框特写、123.5s 落地岩浆（猪灵特写）、125.3s 岩浆海三人、127.4s 与猪灵同坐、130.4s 粉羊虚焦特写、132.1s 走廊、133.8s 岩浆海日落剪影、135.5s 抛末影珍珠、136.8s 黑场 0.5 秒。饱和度全片最高 0.560。</td></tr><tr><td class="t">137.3–157.8s（第 109–123 镜）</td><td>末地段：137.3s 石室仰角、139.0s 星空三人躺、140.7s 黑曜石柱与紫色光柱、142.4s 三人剪影、144.3s 第二次黑场、144.8s 末影龙入画、146.5s 龙翼特写、147.5s 冲向龙群（3.5 秒长镜）、151.0s 用床炸水晶、152.6s 贴身攻击、154.6s 夜空坠落物、156.0s 光爆、156.9s 龙翼展开。明度 0.232、饱和度 0.186，全片最低。</td></tr><tr><td class="t">157.8–162.4s（第 124–125 镜）</td><td>收尾：157.77s 硬切进白天木屋，粉色圆脸生物与游戏任务完成 UI“目前已完成 / 下一任务”同框，4.06 秒长镜（全片最长），161.83s 黑场 0.5 秒收。</td></tr></tbody>
+  </table>
+</div>
+</section>
+
+<section id="dims">
+  <div class="shead"><span class="idx">04 / 九维</span><h2>九个维度拆解</h2><span class="hint">每条结论都带时间点</span></div>
+  <p class="lede">每一维至少两条带时间点的结论。找不到第二条的维度会写明为什么少，不用“整体不错”糊过去。</p>
+  <div class="dims">
+<article class="dim">
+  <header>
+    <span class="no">01</span>
+    <h3>整体结构</h3>
+    <span class="tag">结构</span>
+  </header>
+  <ul class="findings"><li><span class="t">0–27.2s</span><p>开场只做一件事：把“狼狈”立起来。0.0s 背影俯卧 → 0.63s 空中坠落 → 1.83s 落地跪姿 → 12.23s 大特写 X 形眼翻白眼。27.2 秒内没有一句世界观解释，全靠画面自证设定（3D 二次元角色 + 像素方块世界）。</p></li><li><span class="t">27.2–120.2s</span><p>最长的一段 93.0 秒（占 57.3%）承担全部“展开”，靠场景轮换而不是剧情推进：村庄 30.7s、水下 33.4s、矿洞 77.3s、麦田 55.0s、湖边 60.2s、雪地 113.3s、竹林 109.7s，平均 8–12 秒换一个场景。</p></li><li><span class="t">120.2s</span><p>转折点比“下界=123s”的直觉更早：紫色传送门镜从 120.2s 开始，123.5s 才落地岩浆。判定依据是画面元素整体换套（紫色门框 + 城市远景）+ 饱和度从 0.429 跳到 0.560。</p></li><li><span class="t">157.8s</span><p>收尾只用 4.6 秒（2.8%），并且用游戏 UI“目前已完成 / 下一任务”当笑点收，比任何抒情镜头都省时——这是 MV 收尾的正确长度，超过 6 秒就会泄气。</p></li></ul>
+  
+</article>
+<article class="dim">
+  <header>
+    <span class="no">02</span>
+    <h3>情绪曲线</h3>
+    <span class="tag">情绪</span>
+  </header>
+  <ul class="findings"><li><span class="t">50s / 140s</span><p>两个低谷不是情绪低点，是蓄力点。50–60s 明度 0.271（夜戏）对应情绪 6 分；140s 明度 0.232、饱和度 0.186（末地）对应 6.5 分。两处之后分别跟着 100s 的 8 分和 150s 的 10 分高点。</p></li><li><span class="t">100–110s</span><p>第一个情绪高点靠“萌点堆叠”而不是冲突：102.9s 与 103.0s 西瓜双特写、104.7s 篝火三人、108.1s 美西螈特写、109.7–110.0s 四连频闪切。明度在此冲到全片最高 0.466，是画面最“亮”的一段。</p></li><li><span class="t">150s</span><p>唯一 10 分给在 147.5–152.6s：147.5s 冲向龙群的长镜（3.5 秒）+ 151.0s 用床炸水晶 + 152.6s 贴身攻击。这一段同时满足“切点密度高 + 音乐能量峰值 + 场面最大”三个条件，所以是真正的高潮，而不是“看起来最热闹的那段”。</p></li><li><span class="t">161.8s</span><p>结尾黑场 0.5 秒把情绪从 9 直接切断，不留余韵——和 136.8s、144.3s 两次黑场形成同一套“硬断”语言，全片只用这三次。</p></li></ul>
+  
+</article>
+<article class="dim">
+  <header>
+    <span class="no">03</span>
+    <h3>BGM 与卡点</h3>
+    <span class="tag">节奏</span>
+  </header>
+  <ul class="findings"><li><span class="t">60.2–135s</span><p>副歌段切点间隔高度集中于 1.70–1.73 秒。以 1.70 秒为一小节换算，约等于 141 BPM 的 4/4 拍。也就是说，这段剪辑是按“一小节一刀”走的。</p></li><li><span class="t">全片</span><p>但不是严格对拍：以 1.70 秒网格拟合后，只有约 62% 的切点落在小节线 ±0.25 秒内，中位偏差 0.20 秒。结论应写成“按小节走，非逐拍精确”，不能写成“精准卡点”。</p></li><li><span class="t">136.8s / 144.3s / 161.8s</span><p>三处黑场各 0.5 秒，是声画同时归零的位置，也是音乐与画面真正同步“断”的三次。除此之外全片没有第二个声画同步断点。</p></li><li><span class="t">20–40s / 100–110s</span><p>切点密度两个峰值都出现在这里：各 11 次/10s；最低是 50–60s 的 5 次/10s。密度曲线不是单调递增，而是“高—低—高—中—高”的脉冲型，靠留白段落给峰值让位。</p></li></ul>
+  <div class="tablescroll"><table><caption>切点密度分布（每 10 秒，共 125 个切点）</caption><thead><tr><th scope="col">区间</th><th scope="col">切点数</th><th scope="col">区间</th><th scope="col">切点数</th><th scope="col">区间</th><th scope="col">切点数</th></tr></thead><tbody><tr><td class="">0–10s</td><td class="t">8</td><td class="t">60–70s</td><td class="t">8</td><td class="t">120–130s</td><td class="t">6</td></tr><tr><td class="">10–20s</td><td class="t">8</td><td class="t">70–80s</td><td class="t">6</td><td class="t">130–140s</td><td class="t">9</td></tr><tr><td class="">20–30s</td><td class="t">11</td><td class="t">80–90s</td><td class="t">6</td><td class="t">140–150s</td><td class="t">6</td></tr><tr><td class="">30–40s</td><td class="t">11</td><td class="t">90–100s</td><td class="t">7</td><td class="t">150–160s</td><td class="t">8</td></tr><tr><td class="">40–50s</td><td class="t">8</td><td class="t">100–110s</td><td class="t">11</td><td class="t">160–162.4s</td><td class="t">1</td></tr><tr><td class="">50–60s</td><td class="t">5</td><td class="t">110–120s</td><td class="t">6</td><td class="t">合计</td><td class="t">125</td></tr></tbody></table></div>
+</article>
+<article class="dim">
+  <header>
+    <span class="no">04</span>
+    <h3>镜头语言</h3>
+    <span class="tag">镜头</span>
+  </header>
+  <ul class="findings"><li><span class="t">全片</span><p>126 个镜头里中景 54 镜（42.9%）最多，全景/远景 37 镜（29.4%），特写 21 镜（16.7%），近景 11 镜（8.7%），黑场 3 镜。中景是绝对主力，因为这条片子的基本单位是“两人同框”，不是“一张脸”。</p></li><li><span class="t">全片</span><p>平均镜头时长 1.29 秒，中位数 1.44 秒。超过 2.2 秒的长镜只有 5 处：9.57–12.23s（2.66s 俯身查看与翻白眼）、49.93–53.30s（3.37s 抱苦力怕）、127.37–130.43s（3.06s 下界三人并坐）、147.47–150.97s（3.50s 冲向龙群）、157.77–161.83s（4.06s 收尾）。长镜全部落在“需要观众看清空间关系”的位置，没有一个是纯抒情空镜。</p></li><li><span class="t">60.2–61.9s / 67.0–68.7s / 157.8–161.8s</span><p>长镜的运镜是同一套：缓推 + 主体入画。60.2s 钓鱼镜 1.7 秒内主体占比明显增大；67.0s 木屋全景先给空镜再让角色走进画面；157.8s 收尾镜同样先空后有人。短镜（1.7 秒档）内运镜幅度小，节奏由剪辑承担，不由运镜承担。</p></li><li><span class="t">全片</span><p>镜头内运动量（相邻帧灰度差均值，0–255）中位数 15.9，82% 的镜头 ≥8，只有 4 个镜头低于 3（118.4s 木筏、70.4s 栅栏后视角、30.7s 村庄全景、161.8s 黑场）。说明画面本身一直在动，节奏压力来自“内容在演”，不是只靠剪。</p></li></ul>
+  <div class="tablescroll"><table><caption>景别分布（126 镜逐镜判读）</caption><thead><tr><th scope="col">景别</th><th scope="col">镜数</th><th scope="col">占比</th><th scope="col">代表时间点</th></tr></thead><tbody><tr><td class="">中景</td><td class="t">54</td><td class="t">42.9%</td><td class="t">17.2s 两人蹲工作台、85.5s 三人举 TNT</td></tr><tr><td class="">全景 / 远景</td><td class="t">37</td><td class="t">29.4%</td><td class="t">30.7s 村庄、147.5s 冲龙群</td></tr><tr><td class="">特写 / 大特写</td><td class="t">21</td><td class="t">16.7%</td><td class="t">12.2s X 形眼、108.1s 美西螈</td></tr><tr><td class="">近景</td><td class="t">11</td><td class="t">8.7%</td><td class="t">5.3s 撑起抬头、25.2s 微笑正脸</td></tr><tr><td class="">黑场</td><td class="t">3</td><td class="t">2.4%</td><td class="t">136.8s、144.3s、161.8s</td></tr></tbody></table></div>
+</article>
+<article class="dim">
+  <header>
+    <span class="no">05</span>
+    <h3>转场设计</h3>
+    <span class="tag">转场</span>
+  </header>
+  <ul class="findings"><li><span class="t">27.20–27.45s</span><p>全片唯一一次非硬切转场：粉绿色像素方块逐格覆盖画面，再露出下一个镜头。它正好落在“初遇→日常”的段落边界上，所以这一次转场承担的是段落分界信号，不是装饰。</p></li><li><span class="t">136.8s / 144.3s / 161.8s</span><p>三处黑场各 0.5 秒，用途完全不同：136.8s 切断“下界→末地”，144.3s 把决战切成“出发 / 收尾”两半，161.8s 收片。同一手法用三次但每次功能不同，说明是有意设计而不是模板。</p></li><li><span class="t">40.97s / 109.73–109.97s</span><p>两处频闪式剪辑：40.97s 与 41.03s 相隔 0.06 秒切了两次（画面相似度 0.999）；109.73 / 109.80 / 109.90 / 109.97s 在 0.24 秒内切了四次（相邻帧相似度 0.95–0.99）。作用是在副歌重拍上制造“卡帧”冲击。</p></li><li><span class="t">8.7s → 9.43s / 26.2s → 27.2s</span><p>两处动作/视线衔接：8.7s 双手伸向镜头 → 9.43s 切到两人仰躺（伸手的落点被跳过）；26.2s 第一人称伸手 → 27.2s 遮罩转场。全片其余 120 处均为硬切，没有叠化、没有划像。</p></li></ul>
+  <div class="tablescroll"><table><caption>转场类型统计</caption><thead><tr><th scope="col">类型</th><th scope="col">数量</th><th scope="col">占比</th><th scope="col">时间点</th></tr></thead><tbody><tr><td class="">硬切</td><td class="t">120</td><td class="t">96.0%</td><td class="t">全片</td></tr><tr><td class="">黑场（0.5s）</td><td class="t">3</td><td class="t">2.4%</td><td class="t">136.8s、144.3s、161.8s</td></tr><tr><td class="">方块像素遮罩</td><td class="t">1</td><td class="t">0.8%</td><td class="t">27.20–27.45s</td></tr><tr><td class="">频闪切（0.06–0.24s 内 2–4 次）</td><td class="t">2 组</td><td class="t">—</td><td class="t">40.97s、109.73–109.97s</td></tr><tr><td class="">叠化 / 划像 / 白闪</td><td class="t">0</td><td class="t">0%</td><td class="t">—</td></tr></tbody></table></div>
+</article>
+<article class="dim">
+  <header>
+    <span class="no">06</span>
+    <h3>素材组织</h3>
+    <span class="tag">素材</span>
+  </header>
+  <ul class="findings"><li><span class="t">全片</span><p>没有游戏录屏、没有实拍。全部画面为同一套 3D 渲染管线产出（方块几何 + 电影级景深 + 体积光 + 皮肤次表面感），判断依据是全片只有 157.8s 出现过一次游戏 UI（“目前已完成 / 下一任务”），其余没有任何 HUD、准星、物品栏。</p></li><li><span class="t">0.0–157.8s</span><p>MC 世界不是录屏贴图，而是按 3D 场景重建的：33.4s 水下有方块折射、77.3s 洞穴有体积光、140.7s 末地有紫色光柱。这些光效在原版游戏里不存在，属于渲染层二次加工。</p></li><li><span class="t">40.97s / 109.73–109.97s</span><p>重复素材的处理方式是“短间隔微差复用”：检测到 7 组相似度 >0.93 且间隔 <0.2 秒的镜头对，全部集中在 27.23s、40.97s、109.73–109.97s 三处。也就是说，同一素材被复制成 2–4 帧连续切，用来做频闪，而不是重新渲染。</p></li><li><span class="t">70.4s / 113.3s</span><p>角色资产复用而非重画：70.4s 出现的鸭帽小孩与 113.3s 的猫耳白帽角色，在 73.9s、85.5s、94.4s、116.0s 反复出现，每次只换场景和机位。这是控制制作成本的核心手段。</p></li></ul>
+  
+</article>
+<article class="dim">
+  <header>
+    <span class="no">07</span>
+    <h3>文字与字幕</h3>
+    <span class="tag">字幕</span>
+  </header>
+  <ul class="findings"><li><span class="t">全片</span><p>字幕位置在画面右下（约画面宽度 85%–95% 处），中文在上、英文在下，中文略大且更粗，白色字 + 黑色描边/投影。英文是原歌词，中文是意译而不是直译：英文 “You just trynna got a word in life is not fair” 对应中文“你想倾诉 生活四处充满不公”。</p></li><li><span class="t">20.0s vs 100.0s</span><p>字幕位置不固定：20.0s 时字幕基线约在画面高度 74%，100.0s 时约在 80%，相差约 6 个百分点。这说明字幕更可能是生成进画面的，而不是后期统一模板压上去的——也意味着无法靠改模板统一调整。</p></li><li><span class="t">56.7s</span><p>字幕不是全程覆盖，存在空行间隙：56.7s 这一帧底部区域完全没有字幕。抽样观察单行停留约 2–4 秒，副歌句会重复出现（41.0s 与 44.8s 是同一行）。</p></li><li><span class="t">12.23s</span><p>除了歌词字幕，还有一处画面内大字：“小管和”三个字压在 12.23s 的脸部大特写左侧。全片只有这一处角色名牌式大字，属于单点强调，没有重复使用。</p></li></ul>
+  
+</article>
+<article class="dim wide">
+  <header>
+    <span class="no">08</span>
+    <h3>可复用公式</h3>
+    <span class="tag">公式</span>
+  </header>
+  <ul class="findings"><li><span class="t">0–13.7s</span><p>公式 1 的来源：开场用“失控—狼狈—被看见”三步完成关系建立，不用一句台词。可直接迁移到任何双人/组队题材。</p></li><li><span class="t">27.2–120.2s</span><p>公式 2 的来源：93 秒的展开段没有剧情线，靠“场景轮换 + 每场景一个具体动作（钓鱼/挖矿/收割/喂食）”维持新鲜度，每 8–12 秒换一次环境。</p></li><li><span class="t">136.8s / 144.3s / 157.8s</span><p>公式 3 的来源：高潮前用黑场做“强制呼吸”，高潮后立刻硬切到反差画面收尾，全片只用三次黑场，因此每次都有信号价值。</p></li><li><span class="t">102.9s / 108.1s / 109.7s</span><p>公式 4 的来源：情绪高点不靠冲突，靠“萌点密度”——三秒内连续给三个可爱物件特写，比给一个大场面更省成本也更有效。</p></li></ul>
+  
+</article>
+<article class="dim">
+  <header>
+    <span class="no">09</span>
+    <h3>同款 BGM 推荐</h3>
+    <span class="tag">BGM</span>
+  </header>
+  <ul class="findings"><li><span class="t">全片</span><p>无法识别为已发行曲目。作者在 B 站简介里写“午休做梦梦到的一个动画（包括配乐），尝试把它还原了出来”——配乐本身也在“还原”范围内，说明是自制或 AI 生成的定制曲。</p></li><li><span class="t">全片</span><p>歌词层面有硬证据：英文字幕出现 “You just trynna got a word in” 这类不规范搭配（trynna 与 got 混用），且中文为意译而非直译。这是原创/AI 生成歌词的典型特征，不是引用商业歌曲。</p></li><li><span class="t">全片</span><p>可量化的风格特征：约 141 BPM（4/4 拍，一小节 1.70 秒），明亮大调，男声清亮、副歌有和声堆叠，配器以原声吉他扫弦 + 鼓组 + 轻合成器为主，情绪走向是“轻快 → 渐强 → 副歌爆发”，没有 drop、没有说唱段。</p></li><li><span class="t">全片</span><p>所以这条片子不能被“找到同款 BGM”替代：它的卡点是按 1.70 秒一小节的节奏做的，换歌就要重剪。详见下一节“音乐与卡点”。</p></li></ul>
+  
+</article></div>
+</section>
+
+<section id="bgm">
+  <div class="shead"><span class="idx">05 / BGM</span><h2>音乐与卡点</h2><span class="hint">识别不到就不编</span></div>
+  
+<div class="bgm">
+  <div class="unknown">未能识别具体曲目</div>
+  <p class="lede">作者自述配乐为本人“还原”作品，且英文字幕存在 trynna / got a word in 等不规范搭配、中文为意译，判定为原创或 AI 生成的定制曲，不是已发行的商业歌曲，因此不存在可检索的歌名。</p>
+  <div class="kv">
+    <div><h4>风格特征</h4><ul><li>约 141 BPM，4/4 拍，一小节 1.70 秒（与画面切点间隔吻合）</li><li>明亮大调，副歌上行，无 drop、无说唱段</li><li>男声清亮，副歌叠和声；主歌偏口语化咬字</li><li>配器：原声吉他扫弦 + 常规鼓组 + 轻合成器 pad</li><li>结构：前奏 → 主歌 → 预副歌 → 副歌 → 主歌 → 副歌 → 尾奏，段落边界与画面段落基本对齐</li></ul></div>
+    <div><h4>可检索关键词</h4><div class="chips"><span>英文流行摇滚</span><span>summer anthem</span><span>明亮大调</span><span>男声清亮</span><span>原声吉他扫弦</span><span>141 BPM</span><span>游戏同人 MV BGM</span><span>治愈系 upbeat pop rock</span></div></div>
+  </div>
+  <div class="refs"><h4>同风格参考曲目（非本片 BGM）</h4><ul><li><b>American Authors《Best Day of My Life》</b> <span class="note">— 同风格参考，非本片 BGM：同为明亮大调、副歌喊唱式、适合 summer montage</span></li><li><b>OneRepublic《I Lived》</b> <span class="note">— 同风格参考，非本片 BGM：同为“回望一段时光”的叙事型流行摇滚</span></li><li><b>Imagine Dragons《On Top of the World》</b> <span class="note">— 同风格参考，非本片 BGM：同为上扬感强的副歌结构，适合混剪高潮</span></li><li><b>5 Seconds of Summer《She Looks So Perfect》</b> <span class="note">— 同风格参考，非本片 BGM：同为少年感流行摇滚，吉他扫弦驱动</span></li></ul></div>
+</div>
+</section>
+
+<section id="formulas">
+  <div class="shead"><span class="idx">06 / 复用</span><h2>可复用公式</h2><span class="hint">能反向照着写</span></div>
+  <p class="lede">每条公式都写成“结构位 + 具体做法 + 为什么有效”，可以直接拿去套新选题。</p>
+  <div class="formulas">
+<article class="formula">
+  <h3>1. 三步开场：失控 → 狼狈 → 被看见</h3>
+  <p class="detail">0.0s 给背影局部（信息不全）→ 0.63s 给空中坠落全景（失控）→ 1.83s 给落地跪姿（狼狈）→ 9.57s 第二人俯身入画（被看见）→ 12.23s 大特写翻白眼（自嘲定调）。全程 13.7 秒，零台词。</p>
+  <p class="why">为什么成立：观众对“狼狈”的代入速度远快于对“世界观”的理解速度。先用 13.7 秒让人笑一下，后面 148 秒才有耐心看设定。</p>
+</article>
+<article class="formula">
+  <h3>2. 场景轮换式展开：8–12 秒换一次环境，每次给一个具体动作</h3>
+  <p class="detail">93 秒展开段拆成 12 个场景：村庄（捧绿宝石 30.7s）、水下（并游 33.4s）、矿洞（挖钻石 79.0s）、麦田（收割 55.0s）、湖边（钓鱼 60.2s）、雪地（举臂 116.0s）、竹林（109.7s）……每个场景只交代一个动作，不交代前因后果。</p>
+  <p class="why">为什么成立：没有剧情线时，靠“环境新鲜度 + 动作可读性”维持注意力。观众每 10 秒能看懂一件新事，就不会划走。</p>
+</article>
+<article class="formula">
+  <h3>3. 一小节一刀：让剪辑服从音乐小节，而不是服从画面</h3>
+  <p class="detail">副歌段（60.2–135s）把切点间隔锁定在 1.70–1.73 秒，约等于 141 BPM 4/4 拍的一小节。做法是先定 BGM，再按小节线排镜头，而不是先剪画面再配乐。</p>
+  <p class="why">为什么成立：观众听到的是音乐，看到的是音乐的形状。间隔规律一旦稳定，即使不对拍也会产生“被推着走”的感觉，而制作成本只是“按秒表排镜头”。</p>
+</article>
+<article class="formula">
+  <h3>4. 萌点密度代替冲突：三秒给三个可爱物件</h3>
+  <p class="detail">102.9s 西瓜特写 → 103.0s 西瓜特写 → 104.7s 篝火三人 → 108.1s 美西螈特写 → 109.7–110.0s 四连频闪。用 8 秒堆 5 个“好可爱”的瞬间，不设任何矛盾。</p>
+  <p class="why">为什么成立：同人/治愈类内容不需要冲突，需要“密度”。连续的小确幸比一个大场面更容易被记住，而且渲染成本低得多。</p>
+</article>
+<article class="formula">
+  <h3>5. 三次黑场：把 0.5 秒当成段落标点</h3>
+  <p class="detail">136.8s 切断“下界→末地”、144.3s 把决战切成两半、161.8s 收片。全片只用三次，每次都配音乐同时归零。</p>
+  <p class="why">为什么成立：黑场是廉价的“注意力重置键”。用得少，它就变成信号；用得多，它就变成卡顿。0.5 秒是刚好让人眨一次眼的长度。</p>
+</article>
+<article class="formula">
+  <h3>6. 用游戏 UI 收尾：比抒情镜头省 3 秒且更好笑</h3>
+  <p class="detail">157.77s 硬切进白天木屋，粉色生物与“目前已完成 / 下一任务”的任务完成提示同框，4.06 秒后黑场。不拍告别、不拍回望、不给字幕总结。</p>
+  <p class="why">为什么成立：MV 的收尾一旦超过 6 秒就开始泄气。用观众熟悉的游戏 UI 做反差笑点，一秒完成“结束”的信息传递。</p>
+</article></div>
+</section>
+
+
+<section id="sources">
+  <div class="shead"><span class="idx">附录</span><h2>来源与方法</h2></div>
+  <div class="sources"><a href="https://v.douyin.com/hCZVrYESpvI/" target="_blank" rel="noopener noreferrer">抖音原视频（拆解对象）</a><a href="https://www.bilibili.com/video/BV1NbVY6zEk4" target="_blank" rel="noopener noreferrer">B 站同源投稿 BV1NbVY6zEk4（本次逐帧分析的源文件）</a></div>
+  <div class="method"><b>方法与边界</b><ul><li>逐帧分析源：B 站同源投稿 720p/30fps 版本（标题、封面、时长 162.4 秒与抖音版一致）。抖音分享页受签名风控限制，未能直接取到可离线分析的源文件，因此画面判读基于同源投稿；两版差异仅为平台水印。</li><li>切点检测：ffmpeg 场景差分阈值 0.30，得到 125 个切点，人工抽检 10 处确认无运动误判。</li><li>景别判定：逐镜取首帧（共 126 张）拼成带时间标签的宫格图，按“人物占画面高度比例”人工判读，非自动分类。</li><li>运镜判定：对 5 个长镜取首/中/末三帧比对构图差异；短镜仅判“固定/轻微漂移”，未做运镜类型推断。</li><li>音乐分析：单声道 22.05kHz 采样，0.05 秒窗计算 RMS 能量曲线；节拍用 onset 谱通量自相关估计（强峰在 70 BPM 与 141 BPM，取 141 BPM 为一小节 1.70 秒）。</li><li>卡点精度：以 1.70 秒为周期做网格相位拟合，统计切点到最近网格线的偏差分布（±0.10s / ±0.25s 占比），结论为“按小节走，非逐拍精确”。</li><li>情绪值：人工打分（事件性质 + 音乐能量 + 剪辑密度），每 10 秒一个采样点；画面明度为逐秒平均亮度，作为交叉验证而非打分依据。</li><li>镜头内运动量：按 10fps 抽取 64×36 灰度帧，计算相邻帧灰度差均值，再按镜头区间取平均。</li><li>未能精细拆解的部分：63.6 秒之后的镜头未逐一写入分镜表（仅按段落概括），原因是逐镜明细会让报告在手机端不可读；但所有 9 个维度的结论仍基于全部 126 镜的首帧判读，不是抽样。</li></ul></div>
+</section>
+
+<footer>
+  报告生成于 2026-11-03 ｜ 拆解对象：抖音 水霓代子想当欢乐企鹅《「终末地｜我的世界」“用3分钟记录我们的夏天”【儿童节特辑】》
+  ｜ 原视频：<a href="https://v.douyin.com/hCZVrYESpvI/" target="_blank" rel="noopener noreferrer">抖音链接</a>
+</footer>
+
+</div>
+</body>
+</html>

@@ -1,0 +1,13 @@
+tmp/
+tmp2/
+tmp3/
+runs/
+site/
+__pycache__/
+*.pyc
+*.mp4
+*.jpg
+*.png
+.DS_Store
+.idea/
+.vscode/

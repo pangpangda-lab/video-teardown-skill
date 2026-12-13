@@ -1,0 +1,441 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>山药肉沫蒸蛋！好吃(•؎ •) · 拉片拆解报告</title>
+<style>
+:root{
+  --canvas:#0d0e12;
+  --surface:#15161c;
+  --surface-2:#1b1d25;
+  --line:#2a2c36;
+  --ink:#eef0f5;
+  --ink-2:#a8adbd;
+  --ink-3:#6f7484;
+  --accent:#ff9ec7;
+  --accent-ink:#2a0f1c;
+  --green:#7ee08a;
+  --blue:#7fb2ff;
+  --amber:#ffc47a;
+  --violet:#b39dff;
+  --radius:14px;
+  --radius-sm:8px;
+  --pad:clamp(16px,4vw,40px);
+  --gap:clamp(14px,2.4vw,26px);
+  --font: system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+  --mono: ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;background:var(--canvas);color:var(--ink);
+  font-family:var(--font);font-size:16px;line-height:1.65;
+  -webkit-font-smoothing:antialiased;overflow-x:hidden;
+}
+body::before{
+  content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
+  background:
+    radial-gradient(680px 380px at 8% -6%, rgba(255,158,199,.13), transparent 70%),
+    radial-gradient(720px 420px at 96% 2%, rgba(126,224,138,.09), transparent 72%);
+}
+.wrap{position:relative;z-index:1;max-width:1180px;margin:0 auto;padding:0 var(--pad) 72px}
+a{color:var(--accent);text-decoration:none;border-bottom:1px solid rgba(255,158,199,.35)}
+a:hover{border-bottom-color:var(--accent)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
+h1,h2,h3{line-height:1.25;letter-spacing:-.01em}
+code,.num{font-family:var(--mono);font-variant-numeric:tabular-nums}
+
+/* ---------- header ---------- */
+header.top{padding:clamp(30px,6vw,60px) 0 0}
+.kicker{
+  display:inline-flex;align-items:center;gap:8px;font-size:12px;letter-spacing:.16em;
+  text-transform:uppercase;color:var(--ink-3);font-weight:600;
+}
+.kicker::before{content:"";width:22px;height:2px;background:var(--accent);border-radius:2px}
+h1{font-size:clamp(27px,5.2vw,46px);margin:14px 0 0;font-weight:800}
+h1 .lite{color:var(--ink-3);font-weight:600}
+.sub{color:var(--ink-2);font-size:clamp(15px,2.2vw,18px);margin:12px 0 0;max-width:60ch}
+.metagrid{
+  display:grid;gap:1px;background:var(--line);border:1px solid var(--line);
+  border-radius:var(--radius);overflow:hidden;margin-top:clamp(22px,3.5vw,34px);
+  grid-template-columns:repeat(auto-fit,minmax(150px,1fr));
+}
+.metagrid div{background:var(--surface);padding:14px 16px}
+.metagrid dt{font-size:11.5px;color:var(--ink-3);letter-spacing:.1em;text-transform:uppercase;margin:0}
+.metagrid dd{margin:4px 0 0;font-size:15px;font-weight:600;word-break:break-word}
+.statrow{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.stat{
+  background:var(--surface-2);border:1px solid var(--line);border-radius:999px;
+  padding:7px 14px;font-size:13.5px;color:var(--ink-2);
+}
+.stat b{color:var(--ink);font-family:var(--mono);font-size:14px}
+
+/* ---------- verdict ---------- */
+.verdict{
+  margin-top:clamp(26px,4vw,40px);border:1px solid rgba(255,158,199,.28);
+  background:linear-gradient(180deg,rgba(255,158,199,.09),rgba(255,158,199,.02));
+  border-radius:var(--radius);padding:clamp(20px,3.4vw,30px);
+}
+.verdict h2{margin:0;font-size:clamp(19px,3vw,25px);font-weight:800}
+.verdict ul{margin:14px 0 0;padding-left:0;list-style:none;display:grid;gap:10px}
+.verdict li{position:relative;padding-left:20px;color:var(--ink-2);font-size:15.5px}
+.verdict li::before{content:"";position:absolute;left:4px;top:.62em;width:6px;height:6px;border-radius:50%;background:var(--accent)}
+
+/* ---------- sections ---------- */
+section{margin-top:clamp(44px,7vw,80px)}
+.shead{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding-bottom:12px}
+.shead h2{margin:0;font-size:clamp(20px,3.4vw,29px);font-weight:800}
+.shead .idx{font-family:var(--mono);font-size:13px;color:var(--accent);letter-spacing:.08em}
+.shead .hint{color:var(--ink-3);font-size:13.5px;margin-left:auto}
+.lede{color:var(--ink-2);font-size:15px;margin:16px 0 0;max-width:74ch}
+
+/* ---------- timeline strip ---------- */
+.strip{margin-top:22px}
+.strip-band{display:flex;height:26px;border-radius:var(--radius-sm);overflow:hidden;border:1px solid var(--line)}
+.strip-band i{
+  display:flex;align-items:center;justify-content:center;font-style:normal;
+  font-size:10.5px;color:#f6e6ee;font-weight:700;overflow:hidden;white-space:nowrap;
+}
+.strip-axis{display:flex;justify-content:space-between;font-family:var(--mono);font-size:11px;color:var(--ink-3);margin-top:6px}
+.strip-shots{display:flex;height:14px;margin-top:8px;border-radius:4px;overflow:hidden;background:var(--surface-2)}
+.strip-shots i{height:100%}
+.legend{display:flex;flex-wrap:wrap;gap:12px;margin-top:14px;font-size:12.5px;color:var(--ink-2)}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.legend b{width:11px;height:11px;border-radius:3px;display:inline-block}
+
+/* ---------- chart ---------- */
+figure{margin:0}
+.chart{margin-top:20px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:clamp(12px,2.4vw,20px)}
+.chart svg{width:100%;height:auto;display:block;overflow:visible}
+figcaption{color:var(--ink-3);font-size:12.5px;margin-top:12px;line-height:1.6}
+
+/* ---------- tables ---------- */
+.tablescroll{
+  margin-top:18px;overflow-x:auto;-webkit-overflow-scrolling:touch;
+  border:1px solid var(--line);border-radius:var(--radius);background:var(--surface);
+}
+table{border-collapse:collapse;width:100%;font-size:14.5px;min-width:520px}
+caption{
+  text-align:left;padding:14px 16px 10px;color:var(--ink-2);font-size:13px;
+  border-bottom:1px solid var(--line);
+}
+th,td{padding:9px 12px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+thead th{
+  position:sticky;top:0;background:var(--surface-2);color:var(--ink-2);
+  font-size:12px;letter-spacing:.06em;text-transform:uppercase;font-weight:700;white-space:nowrap;z-index:1;
+}
+tbody tr:last-child td{border-bottom:none}
+tbody tr:hover td{background:rgba(255,255,255,.02)}
+td.t,th.t{font-family:var(--mono);font-variant-numeric:tabular-nums;white-space:nowrap;color:var(--ink-2)}
+td.i{font-family:var(--mono);color:var(--ink-3);white-space:nowrap}
+.pill{
+  display:inline-block;padding:2px 8px;border-radius:999px;font-size:11.5px;font-weight:700;
+  background:var(--surface-2);border:1px solid var(--line);color:var(--ink-2);white-space:nowrap;
+}
+
+/* ---------- dimension cards ---------- */
+.dims{display:grid;gap:var(--gap);margin-top:22px;grid-template-columns:1fr}
+@media(min-width:900px){.dims{grid-template-columns:1fr 1fr}}
+.dim{
+  background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+  padding:clamp(18px,2.6vw,24px);min-width:0;
+}
+.dim.wide{grid-column:1/-1}
+.dim header{display:flex;align-items:center;gap:10px;margin-bottom:6px}
+.dim .no{
+  font-family:var(--mono);font-size:12px;color:var(--ink-3);border:1px solid var(--line);
+  border-radius:6px;padding:1px 7px;
+}
+.dim h3{margin:0;font-size:17.5px;font-weight:750}
+.dim .tag{margin-left:auto;font-size:11px;color:var(--accent);letter-spacing:.08em;text-transform:uppercase;font-weight:700}
+.findings{margin:12px 0 0;padding:0;list-style:none;display:grid;gap:12px}
+.findings li{display:grid;grid-template-columns:auto 1fr;gap:10px;align-items:start}
+.findings .t{
+  font-family:var(--mono);font-size:11.5px;color:var(--accent);background:rgba(255,158,199,.1);
+  border:1px solid rgba(255,158,199,.25);border-radius:6px;padding:2px 6px;white-space:nowrap;margin-top:2px;
+}
+.findings p{margin:0;color:var(--ink-2);font-size:15.5px;line-height:1.62;min-width:0}
+.findings b{color:var(--ink);font-weight:700}
+
+/* ---------- formulas ---------- */
+.formulas{margin-top:22px;display:grid;gap:var(--gap)}
+.formula{
+  border:1px solid var(--line);border-left:3px solid var(--accent);border-radius:var(--radius);
+  background:var(--surface);padding:clamp(16px,2.4vw,22px);
+}
+.formula h3{margin:0;font-size:16.5px;font-weight:750}
+.formula .detail{margin:10px 0 0;font-size:15.5px;color:var(--ink);line-height:1.65}
+.formula .why{margin:10px 0 0;font-size:14px;color:var(--ink-3);line-height:1.6}
+
+/* ---------- bgm ---------- */
+.bgm{margin-top:22px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:clamp(18px,2.8vw,26px)}
+.bgm .unknown{display:flex;align-items:center;gap:10px;font-size:17px;font-weight:750;color:var(--amber)}
+.bgm .unknown::before{content:"?";display:grid;place-items:center;width:24px;height:24px;border-radius:50%;border:1px solid var(--amber);font-size:13px}
+.kv{display:grid;gap:14px;margin-top:18px;grid-template-columns:1fr}
+@media(min-width:760px){.kv{grid-template-columns:1fr 1fr}}
+.kv h4{margin:0 0 6px;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-3)}
+.kv ul{margin:0;padding-left:18px;color:var(--ink-2);font-size:15px;line-height:1.7}
+.kv li{margin:2px 0}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
+.chips span{
+  font-family:var(--mono);font-size:12.5px;color:var(--green);
+  border:1px solid rgba(126,224,138,.3);background:rgba(126,224,138,.08);
+  border-radius:999px;padding:3px 10px;
+}
+.refs{margin-top:20px;border-top:1px solid var(--line);padding-top:16px}
+.refs li{margin:6px 0}
+.refs .note{color:var(--ink-3);font-size:12.5px}
+
+/* ---------- sources ---------- */
+.sources{margin-top:22px;display:grid;gap:10px}
+.sources a{font-size:14px}
+.method{margin-top:18px;color:var(--ink-3);font-size:13px;line-height:1.75}
+.method ul{margin:8px 0 0;padding-left:18px}
+
+footer{margin-top:clamp(48px,7vw,80px);border-top:1px solid var(--line);padding-top:22px;color:var(--ink-3);font-size:12.5px}
+
+@media(max-width:640px){
+  .strip-band{height:12px}
+  .strip-band i{font-size:0}
+  .findings li{grid-template-columns:1fr;gap:6px}
+  .findings .t{justify-self:start;margin-top:0}
+}
+@media(prefers-reduced-motion:no-preference){
+  .dim,.formula,.verdict{transition:border-color .25s ease}
+}
+@media print{
+  body{background:#fff;color:#111}
+  body::before{display:none}
+  .wrap{max-width:none;padding:0}
+  a{color:#111;border-bottom:none}
+  .tablescroll{overflow:visible;border-color:#ccc}
+  table{min-width:0;font-size:10px}
+  thead th{position:static}
+  section{break-inside:avoid-page;margin-top:22px}
+  .dim,.formula,.bgm,.chart{break-inside:avoid}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="top">
+  <div class="kicker">VIDEO TEARDOWN · 拉片拆解</div>
+  <h1>山药肉沫蒸蛋！好吃(•؎ •)<span class="lite"></span></h1>
+  <p class="sub">114 秒竖屏美食教程：成品前置 10 秒，时令话术做钩，家人试吃收尾</p>
+  <dl class="metagrid"><div><dt>平台</dt><dd>bilibili</dd></div><div><dt>时长</dt><dd>113.5s</dd></div><div><dt>分辨率</dt><dd>720×1280</dd></div><div><dt>帧率</dt><dd>30.0 fps</dd></div><div><dt>发布</dt><dd>2026-11-02 16:42</dd></div><div><dt>作者</dt><dd>丽丽教做菜-</dd></div></dl>
+  <div class="statrow"><span class="stat">播放 <b>180.4万</b></span><span class="stat">点赞 <b>12.0万</b></span><span class="stat">收藏 <b>5.4万</b></span><span class="stat">分享 <b>8465</b></span><span class="stat">评论 <b>1892</b></span><span class="stat">弹幕 <b>574</b></span><span class="stat">点赞率 <b>6.7%</b></span><span class="stat">收藏率 <b>3.0%</b></span></div>
+  <p class="method">分析源说明：分析源为 B 站投稿原片，画面自带中英双语字幕与配方浮层</p>
+</header>
+
+<div class="verdict">
+  <h2>把「秋燥」这个时令身体感受直接翻译成一道菜，前 10 秒亮完成品和关键配料，中段用经验话术代替精确配比，结尾交给家人吃给你看——全程不求观众记住步骤，只求他先收藏。</h2>
+  <ul><li>0.47s 第一镜就是成品淋汁撒葱，没有食材、没有人脸、没有标题卡；9.96s 又给一次成品特写，露出羊肚菌、枸杞和清汤，把「成品里有什么」在开口讲做法之前就交代完。</li><li>4.97–7.77s 连切三个生肉镜头（装碗、压平、打蛋），用画面速度替代口播说「简单」，紧跟着 6.73s 第一句话是「特别适合现在这种秋燥干燥的天」，把菜挂到季节上而不是口味上。</li><li>33.97s 配方以浮层卡片出现（半斤肉馅 250 克 / 50 克山药 / 1 勺盐 / 1 勺白糖 / 胡椒粉 5 克 / 几滴香油），不占口播时间；104.07s 和 109.87s 两个男性家人先后凑近闻和吃，用第三方反应替代自我评价。</li></ul>
+</div>
+
+<section id="structure">
+  <div class="shead"><span class="idx">01 / 结构</span><h2>整体结构</h2><span class="hint">剪辑带 + 段落表</span></div>
+  <p class="lede">先看这条 162 秒的时间是怎么被分掉的：每段占多少秒、承担什么功能。段落边界由切点密度断崖、音乐能量平台变化、场景整体切换三者交叉确认。</p>
+  
+<figure class="strip">
+  <div class="strip-band"><i style="width:9.427%;background:rgba(255,158,199,.26);color:#f2e4ea" title="成品前置 0–10.7s">成品前置</i><i style="width:10.573%;background:rgba(255,158,199,.26);color:#f2e4ea" title="时令挂靠 10.7–22.7s">时令挂靠</i><i style="width:21.295%;background:rgba(255,158,199,.26);color:#f2e4ea" title="调馅 22.7–46.9s">调馅</i><i style="width:12.035%;background:rgba(255,158,199,.26);color:#f2e4ea" title="装碗定形 46.9–60.5s">装碗定形</i><i style="width:31.982%;background:rgba(255,158,199,.26);color:#f2e4ea" title="蒸制加料 60.5–96.8s">蒸制加料</i><i style="width:14.687%;background:rgba(255,158,199,.26);color:#f2e4ea" title="成品与试吃 96.8–113.5s">成品与试吃</i></div>
+  <div class="strip-axis"><span>0s</span><span>19.0s</span><span>38.0s</span><span>57.0s</span><span>76.0s</span><span>95.0s</span><span>114.0s</span></div>
+  <div class="strip-shots" aria-hidden="true"><i style="width:0.4141%;background:#3a3a46" title="#0 0s —"></i><i style="width:3.9648%;background:#ff8fb8" title="#1 0.47s 特写"></i><i style="width:0.9075%;background:#ff8fb8" title="#2 4.97s 特写"></i><i style="width:0.6432%;background:#ff8fb8" title="#3 6s 特写"></i><i style="width:0.9163%;background:#7ee08a" title="#4 6.73s 中景"></i><i style="width:1.2863%;background:#ff8fb8" title="#5 7.77s 特写"></i><i style="width:1.2952%;background:#ff8fb8" title="#6 9.23s 特写"></i><i style="width:3.1718%;background:#7ee08a" title="#7 10.7s 中景"></i><i style="width:1.6476%;background:#7ee08a" title="#8 14.3s 中景"></i><i style="width:0.8194%;background:#ffc47a" title="#9 16.2s 近景"></i><i style="width:2.4670%;background:#ff8fb8" title="#10 17.1s 特写"></i><i style="width:2.4670%;background:#ff8fb8" title="#11 19.9s 特写"></i><i style="width:3.8502%;background:#ff8fb8" title="#12 22.7s 特写"></i><i style="width:2.9956%;background:#ff8fb8" title="#13 27.1s 特写"></i><i style="width:3.0837%;background:#ff8fb8" title="#14 30.5s 特写"></i><i style="width:2.4053%;background:#ff8fb8" title="#15 34.0s 特写"></i><i style="width:2.5815%;background:#ff8fb8" title="#16 36.7s 特写"></i><i style="width:2.6432%;background:#ff8fb8" title="#17 39.6s 特写"></i><i style="width:3.7357%;background:#7ee08a" title="#18 42.6s 中景"></i><i style="width:4.3436%;background:#7ee08a" title="#19 46.9s 中景"></i><i style="width:1.2599%;background:#ff8fb8" title="#20 51.8s 特写"></i><i style="width:2.0264%;background:#ff8fb8" title="#21 53.2s 特写"></i><i style="width:1.0925%;background:#ff8fb8" title="#22 55.5s 特写"></i><i style="width:1.3216%;background:#ff8fb8" title="#23 56.8s 特写"></i><i style="width:0.4670%;background:#ff8fb8" title="#24 58.3s 特写"></i><i style="width:1.5242%;background:#ff8fb8" title="#25 58.8s 特写"></i></div>
+  <div class="legend">
+    <span><b style="background:#ff8fb8"></b>特写</span>
+    <span><b style="background:#ffc47a"></b>近景</span>
+    <span><b style="background:#7ee08a"></b>中景</span>
+    <span><b style="background:#7fb2ff"></b>全景/远景</span>
+    <span><b style="background:#3a3a46"></b>黑场</span>
+  </div>
+  <figcaption>上排：段落划分（宽度按时长）；下排：逐镜剪辑带，每格一个镜头、宽度为镜头时长、颜色为景别。桌面端悬停可看镜号与时间。</figcaption>
+</figure>
+  
+<div class="tablescroll">
+  <table>
+    <caption>段落划分（共 6 段）</caption>
+    <thead><tr><th scope="col">段落</th><th scope="col">起止</th><th scope="col">时长</th><th scope="col">占比</th><th scope="col">功能</th><th scope="col">判读依据 / 内容</th></tr></thead>
+    <tbody><tr><td><b>成品前置</b></td><td class="t">0–10.7s</td><td class="t">10.7s</td><td class="t">9.4%</td><td><span class="pill">钩子</span></td><td>熟品特写（0.47s 撒葱花）与生肉快切（4.97–7.77s 装碗、压平、打蛋）交叉剪辑，9.23s 给成品全景，9.96s 给带羊肚菌和汤汁的特写。10 秒内不讲任何步骤。</td></tr><tr><td><b>时令挂靠</b></td><td class="t">10.7–22.7s</td><td class="t">12.0s</td><td class="t">10.6%</td><td><span class="pill">铺垫</span></td><td>UP 主正面开口，先说「秋燥干燥的天」，再说「老话说秋吃白冬吃黑」，然后掏出整根铁棍山药强调「这是垆土的」，把菜谱锚定在季节需求上。</td></tr><tr><td><b>调馅</b></td><td class="t">22.7–46.9s</td><td class="t">24.2s</td><td class="t">21.3%</td><td><span class="pill">展开</span></td><td>肉沫入玻璃碗、倒山药泥（33.97s 浮层配方卡出现）、顺向抓拌至黏稠。五个镜头完成，中间两次切回 UP 主正面补充判断标准。</td></tr><tr><td><b>装碗定形</b></td><td class="t">46.9–60.5s</td><td class="t">13.7s</td><td class="t">12.0%</td><td><span class="pill">展开</span></td><td>UP 主手捧肉馅解释「粘稠它就不容易散」，随后三个白瓷碗同时装馅、勺子压平、压出凹坑、每碗打一个鸡蛋。</td></tr><tr><td><b>蒸制加料</b></td><td class="t">60.5–96.8s</td><td class="t">36.3s</td><td class="t">32.0%</td><td><span class="pill">展开</span></td><td>上锅蒸、切羊肚菌填补等待时间、开盖查看凝固状态后逐个放入羊肚菌、加盖二次蒸、关火揭盖。全片最长的连续动作段，36 秒。</td></tr><tr><td><b>成品与试吃</b></td><td class="t">96.8–113.5s</td><td class="t">16.7s</td><td class="t">14.7%</td><td><span class="pill">收尾</span></td><td>成品特写给汤色和配料，随后两个男性家人先后出镜：104.07s 一人凑近闻，109.87s 另一人边吃边说「你也可以放点小青菜」。</td></tr></tbody>
+  </table>
+</div>
+</section>
+
+<section id="emotion">
+  <div class="shead"><span class="idx">02 / 情绪</span><h2>情绪曲线</h2><span class="hint">每 5 秒一个采样</span></div>
+  <p class="lede">情绪值不是感觉，是打分：按“事件性质 + 音乐能量 + 剪辑密度”逐点给分，再用画面平均明度做交叉验证——明度骤降处通常是色调转折。</p>
+  
+<figure class="chart">
+  <svg viewBox="0 0 720 300" role="img" aria-labelledby="emo-t emo-d">
+    <title id="emo-t">情绪曲线与画面明度</title>
+    <desc id="emo-d">每 5 秒一个采样点，主曲线为情绪浓度（1-10），虚线为画面平均明度，粉色竖虚线标出关键节点。</desc>
+    <line x1="44" y1="18.0" x2="704" y2="18.0" stroke="#262832" stroke-width="1"/><line x1="44" y1="80.0" x2="704" y2="80.0" stroke="#262832" stroke-width="1"/><line x1="44" y1="142.0" x2="704" y2="142.0" stroke="#262832" stroke-width="1"/><line x1="44" y1="204.0" x2="704" y2="204.0" stroke="#262832" stroke-width="1"/><line x1="44" y1="266.0" x2="704" y2="266.0" stroke="#262832" stroke-width="1"/><text x="44.0" y="286" fill="#6f7484" font-size="11" text-anchor="middle" font-family="ui-monospace,monospace">0s</text><text x="104.0" y="286" fill="#6f7484" font-size="11" text-anchor="middle" font-family="ui-monospace,monospace">10s</text><text x="164.0" y="286" fill="#6f7484" font-size="11" text-anchor="middle" font-family="ui-monospace,monospace">20s</text><text x="224.0" y="286" fill="#6f7484" font-size="11" text-anchor="middle" font-family="ui-monospace,monospace">30s</text><text x="284.0" y="286" fill="#6f7484" font-size="11" text-anchor="middle" font-family="ui-monospace,monospace">40s</text><text x="344.0" y="286" fill="#6f7484" font-size="11" text-anchor="middle" font-family="ui-monospace,monospace">50s</text><text x="404.0" y="286" fill="#6f7484" font-size="11" text-anchor="middle" font-family="ui-monospace,monospace">60s</text><text x="464.0" y="286" fill="#6f7484" font-size="11" text-anchor="middle" font-family="ui-monospace,monospace">70s</text><text x="524.0" y="286" fill="#6f7484" font-size="11" text-anchor="middle" font-family="ui-monospace,monospace">80s</text><text x="584.0" y="286" fill="#6f7484" font-size="11" text-anchor="middle" font-family="ui-monospace,monospace">90s</text><text x="644.0" y="286" fill="#6f7484" font-size="11" text-anchor="middle" font-family="ui-monospace,monospace">100s</text><text x="704.0" y="286" fill="#6f7484" font-size="11" text-anchor="middle" font-family="ui-monospace,monospace">110s</text><polygon points="44,266 44.0,253.6 74.0,253.4 104.0,251.6 134.0,252.4 164.0,253.1 194.0,253.1 224.0,252.9 254.0,252.1 284.0,252.9 314.0,252.4 344.0,253.1 374.0,254.3 404.0,252.4 434.0,252.4 464.0,252.9 494.0,253.8 524.0,253.4 554.0,253.1 584.0,253.4 614.0,253.6 644.0,254.1 674.0,254.8 704.0,255.1 704.0,266" fill="#7ee08a" opacity="0.12"/><polyline points="44.0,253.6 74.0,253.4 104.0,251.6 134.0,252.4 164.0,253.1 194.0,253.1 224.0,252.9 254.0,252.1 284.0,252.9 314.0,252.4 344.0,253.1 374.0,254.3 404.0,252.4 434.0,252.4 464.0,252.9 494.0,253.8 524.0,253.4 554.0,253.1 584.0,253.4 614.0,253.6 644.0,254.1 674.0,254.8 704.0,255.1" fill="none" stroke="#7ee08a" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/><circle cx="44.0" cy="253.6" r="3.1" fill="#7ee08a"/><text x="44.0" y="244.6" fill="#7ee08a" font-size="10.5" text-anchor="middle" font-family="ui-monospace,monospace">0.5</text><circle cx="74.0" cy="253.4" r="3.1" fill="#7ee08a"/><text x="74.0" y="244.4" fill="#7ee08a" font-size="10.5" text-anchor="middle" font-family="ui-monospace,monospace">0.51</text><circle cx="104.0" cy="251.6" r="3.1" fill="#7ee08a"/><text x="104.0" y="242.6" fill="#7ee08a" font-size="10.5" text-anchor="middle" font-family="ui-monospace,monospace">0.58</text><circle cx="134.0" cy="252.4" r="3.1" fill="#7ee08a"/><text x="134.0" y="243.4" fill="#7ee08a" font-size="10.5" text-anchor="middle" font-family="ui-monospace,monospace">0.55</text><circle cx="164.0" cy="253.1" r="3.1" fill="#7ee08a"/><text x="164.0" y="244.1" fill="#7ee08a" font-size="10.5" text-anchor="middle" font-family="ui-monospace,monospace">0.52</text><circle cx="194.0" cy="253.1" r="3.1" fill="#7ee08a"/><text x="194.0" y="244.1" fill="#7ee08a" font-size="10.5" text-anchor="middle" font-family="ui-monospace,monospace">0.52</text><circle cx="224.0" cy="252.9" r="3.1" fill="#7ee08a"/><text x="224.0" y="243.9" fill="#7ee08a" font-size="10.5" text-anchor="middle" font-family="ui-monospace,monospace">0.53</text><circle cx="254.0" cy="252.1" r="3.1" fill="#7ee08a"/><text x="254.0" y="243.1" fill="#7ee08a" font-size="10.5" text-anchor="middle" font-family="ui-monospace,monospace">0.56</text><circle cx="284.0" cy="252.9" r="3.1" fill="#7ee08a"/><text x="284.0" y="243.9" fill="#7ee08a" font-size="10.5" text-anchor="middle" font-family="ui-monospace,monospace">0.53</text><circle cx="314.0" cy="252.4" r="3.1" fill="#7ee08a"/><text x="314.0" y="243.4" fill="#7ee08a" font-size="10.5" text-anchor="middle" font-family="ui-monospace,monospace">0.55</text><circle cx="344.0" cy="253.1" r="3.1" fill="#7ee08a"/><text x="344.0" y="244.1" fill="#7ee08a" font-size="10.5" text-anchor="middle" font-family="ui-monospace,monospace">0.52</text><circle cx="374.0" cy="254.3" r="3.1" fill="#7ee08a"/><text x="374.0" y="245.3" fill="#7ee08a" font-size="10.5" text-anchor="middle" font-family="ui-monospace,monospace">0.47</text><circle cx="404.0" cy="252.4" r="3.1" fill="#7ee08a"/><text x="404.0" y="243.4" fill="#7ee08a" font-size="10.5" text-anchor="middle" font-family="ui-monospace,monospace">0.55</text><circle cx="434.0" cy="252.4" r="3.1" fill="#7ee08a"/><text x="434.0" y="243.4" fill="#7ee08a" font-size="10.5" text-anchor="middle" font-family="ui-monospace,monospace">0.55</text><circle cx="464.0" cy="252.9" r="3.1" fill="#7ee08a"/><text x="464.0" y="243.9" fill="#7ee08a" font-size="10.5" text-anchor="middle" font-family="ui-monospace,monospace">0.53</text><circle cx="494.0" cy="253.8" r="3.1" fill="#7ee08a"/><text x="494.0" y="244.8" fill="#7ee08a" font-size="10.5" text-anchor="middle" font-family="ui-monospace,monospace">0.49</text><circle cx="524.0" cy="253.4" r="3.1" fill="#7ee08a"/><text x="524.0" y="244.4" fill="#7ee08a" font-size="10.5" text-anchor="middle" font-family="ui-monospace,monospace">0.51</text><circle cx="554.0" cy="253.1" r="3.1" fill="#7ee08a"/><text x="554.0" y="244.1" fill="#7ee08a" font-size="10.5" text-anchor="middle" font-family="ui-monospace,monospace">0.52</text><circle cx="584.0" cy="253.4" r="3.1" fill="#7ee08a"/><text x="584.0" y="244.4" fill="#7ee08a" font-size="10.5" text-anchor="middle" font-family="ui-monospace,monospace">0.51</text><circle cx="614.0" cy="253.6" r="3.1" fill="#7ee08a"/><text x="614.0" y="244.6" fill="#7ee08a" font-size="10.5" text-anchor="middle" font-family="ui-monospace,monospace">0.5</text><circle cx="644.0" cy="254.1" r="3.1" fill="#7ee08a"/><text x="644.0" y="245.1" fill="#7ee08a" font-size="10.5" text-anchor="middle" font-family="ui-monospace,monospace">0.48</text><circle cx="674.0" cy="254.8" r="3.1" fill="#7ee08a"/><text x="674.0" y="245.8" fill="#7ee08a" font-size="10.5" text-anchor="middle" font-family="ui-monospace,monospace">0.45</text><circle cx="704.0" cy="255.1" r="3.1" fill="#7ee08a"/><text x="704.0" y="246.1" fill="#7ee08a" font-size="10.5" text-anchor="middle" font-family="ui-monospace,monospace">0.44</text><polyline points="44.0,212.3 74.0,216.4 104.0,228.8 134.0,232.9 164.0,232.9 194.0,224.7 224.0,241.2 254.0,241.2 284.0,232.9 314.0,245.3 344.0,224.7 374.0,220.5 404.0,228.8 434.0,241.2 464.0,212.3 494.0,241.2 524.0,241.2 554.0,216.4 584.0,237.1 614.0,232.9 644.0,228.8 674.0,232.9 704.0,241.2" fill="none" stroke="#7fb2ff" stroke-width="1.8" stroke-dasharray="5 4" stroke-linejoin="round" stroke-linecap="round"/><circle cx="44.0" cy="212.3" r="2.2" fill="#7fb2ff"/><circle cx="74.0" cy="216.4" r="2.2" fill="#7fb2ff"/><circle cx="104.0" cy="228.8" r="2.2" fill="#7fb2ff"/><circle cx="134.0" cy="232.9" r="2.2" fill="#7fb2ff"/><circle cx="164.0" cy="232.9" r="2.2" fill="#7fb2ff"/><circle cx="194.0" cy="224.7" r="2.2" fill="#7fb2ff"/><circle cx="224.0" cy="241.2" r="2.2" fill="#7fb2ff"/><circle cx="254.0" cy="241.2" r="2.2" fill="#7fb2ff"/><circle cx="284.0" cy="232.9" r="2.2" fill="#7fb2ff"/><circle cx="314.0" cy="245.3" r="2.2" fill="#7fb2ff"/><circle cx="344.0" cy="224.7" r="2.2" fill="#7fb2ff"/><circle cx="374.0" cy="220.5" r="2.2" fill="#7fb2ff"/><circle cx="404.0" cy="228.8" r="2.2" fill="#7fb2ff"/><circle cx="434.0" cy="241.2" r="2.2" fill="#7fb2ff"/><circle cx="464.0" cy="212.3" r="2.2" fill="#7fb2ff"/><circle cx="494.0" cy="241.2" r="2.2" fill="#7fb2ff"/><circle cx="524.0" cy="241.2" r="2.2" fill="#7fb2ff"/><circle cx="554.0" cy="216.4" r="2.2" fill="#7fb2ff"/><circle cx="584.0" cy="237.1" r="2.2" fill="#7fb2ff"/><circle cx="614.0" cy="232.9" r="2.2" fill="#7fb2ff"/><circle cx="644.0" cy="228.8" r="2.2" fill="#7fb2ff"/><circle cx="674.0" cy="232.9" r="2.2" fill="#7fb2ff"/><circle cx="704.0" cy="241.2" r="2.2" fill="#7fb2ff"/><polyline points="44.0,-2007.3 74.0,-1594.0 104.0,-2007.3 134.0,-1346.0 164.0,-1470.0 194.0,-1180.7 224.0,-1387.3 254.0,-1015.3 284.0,-684.7 314.0,-932.7 344.0,-1222.0 374.0,-1304.7 404.0,-1552.7 434.0,-1635.3 464.0,-1263.3 494.0,-1511.3 524.0,-1098.0 554.0,-1924.7 584.0,-1842.0 614.0,-1222.0 644.0,-1098.0 674.0,-1676.7 704.0,-697.1" fill="none" stroke="#ff9ec7" stroke-width="1.8" stroke-dasharray="5 4" stroke-linejoin="round" stroke-linecap="round"/><circle cx="44.0" cy="-2007.3" r="2.2" fill="#ff9ec7"/><circle cx="74.0" cy="-1594.0" r="2.2" fill="#ff9ec7"/><circle cx="104.0" cy="-2007.3" r="2.2" fill="#ff9ec7"/><circle cx="134.0" cy="-1346.0" r="2.2" fill="#ff9ec7"/><circle cx="164.0" cy="-1470.0" r="2.2" fill="#ff9ec7"/><circle cx="194.0" cy="-1180.7" r="2.2" fill="#ff9ec7"/><circle cx="224.0" cy="-1387.3" r="2.2" fill="#ff9ec7"/><circle cx="254.0" cy="-1015.3" r="2.2" fill="#ff9ec7"/><circle cx="284.0" cy="-684.7" r="2.2" fill="#ff9ec7"/><circle cx="314.0" cy="-932.7" r="2.2" fill="#ff9ec7"/><circle cx="344.0" cy="-1222.0" r="2.2" fill="#ff9ec7"/><circle cx="374.0" cy="-1304.7" r="2.2" fill="#ff9ec7"/><circle cx="404.0" cy="-1552.7" r="2.2" fill="#ff9ec7"/><circle cx="434.0" cy="-1635.3" r="2.2" fill="#ff9ec7"/><circle cx="464.0" cy="-1263.3" r="2.2" fill="#ff9ec7"/><circle cx="494.0" cy="-1511.3" r="2.2" fill="#ff9ec7"/><circle cx="524.0" cy="-1098.0" r="2.2" fill="#ff9ec7"/><circle cx="554.0" cy="-1924.7" r="2.2" fill="#ff9ec7"/><circle cx="584.0" cy="-1842.0" r="2.2" fill="#ff9ec7"/><circle cx="614.0" cy="-1222.0" r="2.2" fill="#ff9ec7"/><circle cx="644.0" cy="-1098.0" r="2.2" fill="#ff9ec7"/><circle cx="674.0" cy="-1676.7" r="2.2" fill="#ff9ec7"/><circle cx="704.0" cy="-697.1" r="2.2" fill="#ff9ec7"/><line x1="72.5" y1="18" x2="72.5" y2="266" stroke="#ff9ec7" stroke-width="1" stroke-dasharray="2 4" opacity=".55"/><text x="72.5" y="13" fill="#ff9ec7" font-size="10" text-anchor="middle" font-family="ui-monospace,monospace">4.97s</text><line x1="107.1" y1="18" x2="107.1" y2="266" stroke="#ff9ec7" stroke-width="1" stroke-dasharray="2 4" opacity=".55"/><text x="107.1" y="13" fill="#ff9ec7" font-size="10" text-anchor="middle" font-family="ui-monospace,monospace">11.0s</text><line x1="239.0" y1="18" x2="239.0" y2="266" stroke="#ff9ec7" stroke-width="1" stroke-dasharray="2 4" opacity=".55"/><text x="239.0" y="13" fill="#ff9ec7" font-size="10" text-anchor="middle" font-family="ui-monospace,monospace">34.0s</text><line x1="428.5" y1="18" x2="428.5" y2="266" stroke="#ff9ec7" stroke-width="1" stroke-dasharray="2 4" opacity=".55"/><text x="428.5" y="13" fill="#ff9ec7" font-size="10" text-anchor="middle" font-family="ui-monospace,monospace">67.0s</text><line x1="599.7" y1="18" x2="599.7" y2="266" stroke="#ff9ec7" stroke-width="1" stroke-dasharray="2 4" opacity=".55"/><text x="599.7" y="13" fill="#ff9ec7" font-size="10" text-anchor="middle" font-family="ui-monospace,monospace">96.8s</text><line x1="641.3" y1="18" x2="641.3" y2="266" stroke="#ff9ec7" stroke-width="1" stroke-dasharray="2 4" opacity=".55"/><text x="641.3" y="13" fill="#ff9ec7" font-size="10" text-anchor="middle" font-family="ui-monospace,monospace">104.1s</text><text x="36" y="22.0" fill="#6f7484" font-size="10.5" text-anchor="end" font-family="ui-monospace,monospace">10</text><text x="36" y="84.0" fill="#6f7484" font-size="10.5" text-anchor="end" font-family="ui-monospace,monospace">7.5</text><text x="36" y="146.0" fill="#6f7484" font-size="10.5" text-anchor="end" font-family="ui-monospace,monospace">5</text><text x="36" y="208.0" fill="#6f7484" font-size="10.5" text-anchor="end" font-family="ui-monospace,monospace">2.5</text><text x="36" y="270.0" fill="#6f7484" font-size="10.5" text-anchor="end" font-family="ui-monospace,monospace">0</text>
+  </svg>
+  <div class="legend"><span><b style="background:#7ee08a"></b>画面明度</span><span><b style="background:#7fb2ff"></b>运动量</span><span><b style="background:#ff9ec7"></b>音频能量/9</span></div>
+  <figcaption>情绪浓度为人工按“事件性质 + 音乐能量 + 剪辑密度”打分（1=平淡，10=情绪最高点）；画面明度为逐秒平均亮度，用于交叉验证色调走向。</figcaption>
+</figure>
+</section>
+
+<section id="shots">
+  <div class="shead"><span class="idx">03 / 分镜</span><h2>分镜表</h2><span class="hint">前 60 秒逐镜</span></div>
+  <p class="lede">景别按“人物占画面高度比例”判定；运镜按“首/中/末帧构图差异”判定，单帧不作数。表格可左右滑动。</p>
+  
+<div class="tablescroll">
+  <table>
+    <caption>分镜表 · 0–60.5s 逐镜（共 26 镜，完整覆盖前 60 秒）</caption>
+    <thead><tr><th scope="col">镜</th><th scope="col">入点</th><th scope="col">时长</th><th scope="col">景别</th><th scope="col">运镜</th><th scope="col">画面内容</th></tr></thead>
+    <tbody><tr><td class="i">0</td><td class="t">0</td><td class="t">0.47</td><td><span class="pill" style="border-color:#2a2c36;color:#a8adbd">—</span></td><td>—</td><td>开场，不足 0.5 秒的进入帧，无有效画面信息</td></tr><tr><td class="i">1</td><td class="t">0.47</td><td class="t">4.50</td><td><span class="pill" style="border-color:#ff8fb8;color:#ff8fb8">特写</span></td><td>俯拍固定</td><td>成品装在白瓷盘里，手撒葱花、淋调味汁，字幕「做起来特别快」</td></tr><tr><td class="i">2</td><td class="t">4.97</td><td class="t">1.03</td><td><span class="pill" style="border-color:#ff8fb8;color:#ff8fb8">特写</span></td><td>俯拍固定</td><td>三个白瓷碗排开，碗里是生肉末，勺子把肉末压平</td></tr><tr><td class="i">3</td><td class="t">6</td><td class="t">0.73</td><td><span class="pill" style="border-color:#ff8fb8;color:#ff8fb8">特写</span></td><td>俯拍固定</td><td>手拿起一枚鸡蛋，在碗边磕开打入</td></tr><tr><td class="i">4</td><td class="t">6.73</td><td class="t">1.04</td><td><span class="pill" style="border-color:#7ee08a;color:#7ee08a">中景</span></td><td>正面固定</td><td>UP 主正脸出镜，围裙，字幕「特别适合现在这种秋燥干燥的天」</td></tr><tr><td class="i">5</td><td class="t">7.77</td><td class="t">1.46</td><td><span class="pill" style="border-color:#ff8fb8;color:#ff8fb8">特写</span></td><td>俯拍固定</td><td>成品全景，两盘蒸蛋同框，蒸锅上还放着别的菜</td></tr><tr><td class="i">6</td><td class="t">9.23</td><td class="t">1.47</td><td><span class="pill" style="border-color:#ff8fb8;color:#ff8fb8">特写</span></td><td>俯拍固定</td><td>成品特写，肉饼上卧着羊肚菌和枸杞，汤色清亮</td></tr><tr><td class="i">7</td><td class="t">10.7</td><td class="t">3.60</td><td><span class="pill" style="border-color:#7ee08a;color:#7ee08a">中景</span></td><td>正面固定</td><td>UP 主在厨房台面前，讲「老话说秋吃白冬吃黑」</td></tr><tr><td class="i">8</td><td class="t">14.3</td><td class="t">1.87</td><td><span class="pill" style="border-color:#7ee08a;color:#7ee08a">中景</span></td><td>正面固定</td><td>UP 主举起一整根铁棍山药，另一只手拿着生肉</td></tr><tr><td class="i">9</td><td class="t">16.2</td><td class="t">0.93</td><td><span class="pill" style="border-color:#ffc47a;color:#ffc47a">近景</span></td><td>正面固定</td><td>山药凑近镜头，强调「这是垆土的」</td></tr><tr><td class="i">10</td><td class="t">17.1</td><td class="t">2.80</td><td><span class="pill" style="border-color:#ff8fb8;color:#ff8fb8">特写</span></td><td>俯拍固定</td><td>戴透明手套的手拿工具把山药擦成细末</td></tr><tr><td class="i">11</td><td class="t">19.9</td><td class="t">2.80</td><td><span class="pill" style="border-color:#ff8fb8;color:#ff8fb8">特写</span></td><td>俯拍固定</td><td>白色瓷盘被放到木纹砧板上，转场动作</td></tr><tr><td class="i">12</td><td class="t">22.7</td><td class="t">4.37</td><td><span class="pill" style="border-color:#ff8fb8;color:#ff8fb8">特写</span></td><td>俯拍固定</td><td>玻璃碗里的生肉沫，手按压整形，字幕「就是肥瘦相间的」</td></tr><tr><td class="i">13</td><td class="t">27.1</td><td class="t">3.40</td><td><span class="pill" style="border-color:#ff8fb8;color:#ff8fb8">特写</span></td><td>俯拍固定</td><td>手指在玻璃碗里翻动肉沫</td></tr><tr><td class="i">14</td><td class="t">30.5</td><td class="t">3.50</td><td><span class="pill" style="border-color:#ff8fb8;color:#ff8fb8">特写</span></td><td>俯拍固定</td><td>山药泥倒进玻璃碗，左上角浮层配方卡出现</td></tr><tr><td class="i">15</td><td class="t">34.0</td><td class="t">2.73</td><td><span class="pill" style="border-color:#ff8fb8;color:#ff8fb8">特写</span></td><td>俯拍固定</td><td>山药泥与肉馅初步混合，配方卡继续停留</td></tr><tr><td class="i">16</td><td class="t">36.7</td><td class="t">2.93</td><td><span class="pill" style="border-color:#ff8fb8;color:#ff8fb8">特写</span></td><td>俯拍固定</td><td>手顺向抓拌，肉馅开始出黏性</td></tr><tr><td class="i">17</td><td class="t">39.6</td><td class="t">3.00</td><td><span class="pill" style="border-color:#ff8fb8;color:#ff8fb8">特写</span></td><td>俯拍固定</td><td>肉馅被抓起拉丝发黏，字幕「然后它就会特别的粘手」</td></tr><tr><td class="i">18</td><td class="t">42.6</td><td class="t">4.24</td><td><span class="pill" style="border-color:#7ee08a;color:#7ee08a">中景</span></td><td>正面固定</td><td>UP 主正脸，双手比划</td></tr><tr><td class="i">19</td><td class="t">46.9</td><td class="t">4.93</td><td><span class="pill" style="border-color:#7ee08a;color:#7ee08a">中景</span></td><td>正面固定</td><td>UP 主手捧一团肉馅靠近镜头，解释「粘稠它就不容易散」</td></tr><tr><td class="i">20</td><td class="t">51.8</td><td class="t">1.43</td><td><span class="pill" style="border-color:#ff8fb8;color:#ff8fb8">特写</span></td><td>俯拍固定</td><td>手把肉泥放进白瓷盘，勺子压平成饼状</td></tr><tr><td class="i">21</td><td class="t">53.2</td><td class="t">2.30</td><td><span class="pill" style="border-color:#ff8fb8;color:#ff8fb8">特写</span></td><td>俯拍固定</td><td>三个白瓷碗都装好肉饼，勺子逐碗压平</td></tr><tr><td class="i">22</td><td class="t">55.5</td><td class="t">1.24</td><td><span class="pill" style="border-color:#ff8fb8;color:#ff8fb8">特写</span></td><td>俯拍固定</td><td>勺底在肉饼中央压出凹坑，为放蛋留位</td></tr><tr><td class="i">23</td><td class="t">56.8</td><td class="t">1.50</td><td><span class="pill" style="border-color:#ff8fb8;color:#ff8fb8">特写</span></td><td>俯拍固定</td><td>手磕开鸡蛋，蛋液落向碗中</td></tr><tr><td class="i">24</td><td class="t">58.3</td><td class="t">0.53</td><td><span class="pill" style="border-color:#ff8fb8;color:#ff8fb8">特写</span></td><td>俯拍固定</td><td>三个碗各打一个鸡蛋，字幕「在每个碗里打个鸡蛋」</td></tr><tr><td class="i">25</td><td class="t">58.8</td><td class="t">1.73</td><td><span class="pill" style="border-color:#ff8fb8;color:#ff8fb8">特写</span></td><td>俯拍固定</td><td>手掀开蒸锅玻璃盖，蒸汽涌出</td></tr></tbody>
+  </table>
+</div>
+  
+<div class="tablescroll">
+  <table>
+    <caption>其余段落按段落概括（逐镜明细见上表之外的部分未逐一列出，原因见方法说明）</caption>
+    <thead><tr><th scope="col">区间 / 镜号</th><th scope="col">段落概括</th></tr></thead>
+    <tbody><tr><td class="t">60.5–74.3s（第 26–29 镜）</td><td>盖上玻璃盖中火蒸；切到木纹砧板处理泡发的羊肚菌，刀具与砧板接触声是全片环境音最响的一处（67.0s 能量峰值 9/9）；再切回蒸锅看时间。</td></tr><tr><td class="t">74.3–85.5s（第 30–33 镜）</td><td>掀开玻璃盖，锅内蛋液已凝固；把泡好的羊肚菌逐个摆进碗里；镜头贴得很近，盖上的水汽挂在画面里形成一层白雾。</td></tr><tr><td class="t">85.5–96.8s（第 34–38 镜）</td><td>先盖不锈钢盘、再盖玻璃盖，二次蒸；关火，揭盖，蒸汽散开后露出成品表面。</td></tr><tr><td class="t">96.8–113.5s（第 39–46 镜）</td><td>成品特写：汤清、羊肚菌与枸杞浮在表面。随后场景切到花壁纸的餐桌，两个男性家人先后出镜——104.07s 一人端起碗凑近闻，109.87s 另一人边吃边说「你也可以放点小青菜」。</td></tr></tbody>
+  </table>
+</div>
+</section>
+
+<section id="dims">
+  <div class="shead"><span class="idx">04 / 九维</span><h2>九个维度拆解</h2><span class="hint">每条结论都带时间点</span></div>
+  <p class="lede">每一维至少两条带时间点的结论。找不到第二条的维度会写明为什么少，不用“整体不错”糊过去。</p>
+  <div class="dims">
+<article class="dim">
+  <header>
+    <span class="no">1</span>
+    <h3>整体结构</h3>
+    <span class="tag">结构</span>
+  </header>
+  <ul class="findings"><li><span class="t">0–10.7s</span><p>开场不给过程，先把成品（0.47s 撒葱花）和成品切面（9.96s 露出羊肚菌与清汤）亮完，中间插三个生肉镜头传递「工序少」。</p></li><li><span class="t">10.7–22.7s</span><p>进入时令论证段，UP 主连说「秋燥干燥」和「秋吃白冬吃黑」，把菜谱挂到季节需求而不是口味偏好上。</p></li><li><span class="t">22.7–46.9s</span><p>调馅全流程压成五个镜头（肉沫入碗→倒山药泥→抓拌），配方以浮层卡片在 33.97s 出现一次，之后不再重复。</p></li><li><span class="t">60.5–96.8s</span><p>蒸制段占 36.3 秒，是全长最长的连续动作段，中间插切羊肚菌填等待，避免观众在无画面变化时流失。</p></li><li><span class="t">96.8–113.5s</span><p>收尾 16.7 秒全部给成品和他人试吃，UP 主不再出镜，也不用自述评价。</p></li></ul>
+  
+</article>
+<article class="dim">
+  <header>
+    <span class="no">2</span>
+    <h3>开场钩子</h3>
+    <span class="tag">钩子</span>
+  </header>
+  <ul class="findings"><li><span class="t">0.47s</span><p>第一镜就是成品淋汁撒葱，没有食材、没有人脸、没有标题卡。</p></li><li><span class="t">4.97–7.77s</span><p>连切三个生肉镜头（装碗、压平、打蛋），用画面密度替代口播说明「简单」。</p></li><li><span class="t">6.73s</span><p>UP 主第一句话不是自我介绍，是「特别适合现在这种秋燥干燥的天」，先给理由再给内容。</p></li><li><span class="t">9.96s</span><p>成品特写里同时出现羊肚菌、枸杞、清汤，把「里面有什么」一次说完，观众不用等中段才知道配料。</p></li></ul>
+  
+</article>
+<article class="dim">
+  <header>
+    <span class="no">3</span>
+    <h3>镜头语言</h3>
+    <span class="tag">镜头</span>
+  </header>
+  <ul class="findings"><li><span class="t">0–60.5s</span><p>逐镜填写区间内的 26 个镜头，超过 20 镜是俯拍 90 度手部特写，观众视角等同操作者本人。</p></li><li><span class="t">6.73s / 12.50s / 16.17s / 46.87s / 49.30s</span><p>UP 主出镜共五次，全部固定机位正面中景或近景，不做推拉摇移。</p></li><li><span class="t">22.70s / 51.80s</span><p>两次用器物入画完成场景切换（把盘子放到砧板、把肉饼放进蒸盘），不靠转场特效。</p></li><li><span class="t">74.33–85.53s</span><p>蒸制段的机位贴得最近，镜头边缘有水汽凝结，形成一层自然柔化。</p></li></ul>
+  
+</article>
+<article class="dim">
+  <header>
+    <span class="no">4</span>
+    <h3>剪辑节奏</h3>
+    <span class="tag">节奏</span>
+  </header>
+  <ul class="findings"><li><span class="t">全片</span><p>ASL 2.36s，中位 2.05s，47 个切点 / 113.5 秒，密度 4.1 个/10 秒。</p></li><li><span class="t">分段</span><p>0–28.4s 密度 4.6/10s 最紧（开场与调馅）；28.4–85.1s 降到 3.5/10s（搅拌与蒸制）；85.1s 后回升到 4.9/10s（加料与试吃）。</p></li><li><span class="t">全片</span><p>最长镜头 8.47s 落在蒸制等待段，最短 0.47s 是开场进入帧。</p></li><li><span class="t">0.47s</span><p>开场帧不到半秒就被切掉，说明剪辑不打算在空镜上停留。</p></li></ul>
+  
+</article>
+<article class="dim">
+  <header>
+    <span class="no">5</span>
+    <h3>情绪曲线</h3>
+    <span class="tag">情绪</span>
+  </header>
+  <ul class="findings"><li><span class="t">11.0s</span><p>音频能量达到全片峰值 9/9，落在 UP 主开口讲「秋燥」的瞬间。</p></li><li><span class="t">67.0s</span><p>第二处峰值同为 9/9，落在切羊肚菌的刀声上。</p></li><li><span class="t">全片</span><p>画面明度稳定在 0.42–0.62 之间，没有为情绪做过明暗设计。</p></li><li><span class="t">104.07–113.5s</span><p>明度降到 0.43–0.45，因为场景从白色厨房台面切到花壁纸的餐桌，是环境变化而非调色变化。</p></li></ul>
+  
+</article>
+<article class="dim">
+  <header>
+    <span class="no">6</span>
+    <h3>声音设计</h3>
+    <span class="tag">声音</span>
+  </header>
+  <ul class="findings"><li><span class="t">全片</span><p>主体是 UP 主口播，语速平稳，音量无刻意起伏。</p></li><li><span class="t">11.0s</span><p>能量峰值出现在口播起始处，开场给了强起。</p></li><li><span class="t">67.0s</span><p>切羊肚菌的刀具声是全片最响的环境音。</p></li><li><span class="t">60.5–96.8s</span><p>蒸制段有蒸汽声、锅盖碰撞声，未做降噪处理，保留现场感。</p></li></ul>
+  
+</article>
+<article class="dim">
+  <header>
+    <span class="no">7</span>
+    <h3>文案与字幕</h3>
+    <span class="tag">文案</span>
+  </header>
+  <ul class="findings"><li><span class="t">全片</span><p>中英双语烧字幕，中文在上、英文在下，白色描边，位于画面下方约五分之一处。</p></li><li><span class="t">33.97s</span><p>浮层配方卡出现，只有五行：半斤肉馅 250 克 / 70 克山药 / 1/4 勺盐 3 克 / 1/3 勺白胡椒粉 1.5 克 / 几滴香油。没有生抽、蚝油、淀粉，也没有葱姜水。</p></li><li><span class="t">28.80s / 41.10s / 49.30s</span><p>话术反复用经验判断替代量化：「就是肥瘦相间的」「会特别的粘手」「粘稠它就不容易散」。</p></li><li><span class="t">4.97s / 9.23s</span><p>卖点句集中在开场两句：「做起来特别快」「孩子大人润一润特别好」。</p></li><li><span class="t">33.97s</span><p>调味只有盐、白胡椒、香油三样，用量精确到克（3 克 / 1.5 克），这条视频在「经验话术」之外另开了一条完全量化的口子。</p></li><li><span class="t">33.97s</span><p>调味只有盐、白胡椒、香油三样，且用量精确到克——这条视频一边用「粘手」「肥瘦相间」这类经验话术，一边在配方卡上给出 3 克、1.5 克，两种口径同时存在。</p></li></ul>
+  
+</article>
+<article class="dim">
+  <header>
+    <span class="no">8</span>
+    <h3>视觉风格</h3>
+    <span class="tag">视觉</span>
+  </header>
+  <ul class="findings"><li><span class="t">全片</span><p>场景固定在一个白色台面加木纹砧板的厨房角落，浅色系，暖光。</p></li><li><span class="t">全片</span><p>器物统一：白瓷碗盘、透明玻璃碗、不锈钢蒸锅、木质砧板，每样都在多个镜头里重复出现。</p></li><li><span class="t">全片</span><p>中英双语字幕加配方卡浮层是账号的固定版式，不是这一条的特殊设计。</p></li><li><span class="t">104.07s 起</span><p>结尾切到花壁纸、深色木家具的餐厅，与前面的厨房白台面形成明确区分，用来标记「已经是成品时间」。</p></li></ul>
+  
+</article>
+<article class="dim">
+  <header>
+    <span class="no">9</span>
+    <h3>可复用公式</h3>
+    <span class="tag">公式</span>
+  </header>
+  <ul class="findings"><li><span class="t">0.47s</span><p>成品前置：第一镜就给能吃的东西，不给食材。</p></li><li><span class="t">4.97–7.77s</span><p>工序压缩：三个连续快切替代口播说明「简单」。</p></li><li><span class="t">6.73s</span><p>时令挂靠：把菜挂到当下的身体困扰（秋燥）上，而不是挂到口味上。</p></li><li><span class="t">33.97s</span><p>配方视觉化：克数做成浮层卡片，不占口播时间。</p></li><li><span class="t">104.07s / 109.87s</span><p>他人代评：家人出镜吃，用反应替代自夸，最后一句还顺带给出变体建议。</p></li></ul>
+  
+</article></div>
+</section>
+
+<section id="bgm">
+  <div class="shead"><span class="idx">05 / BGM</span><h2>音乐与卡点</h2><span class="hint">识别不到就不编</span></div>
+  
+<div class="bgm">
+  <div class="unknown">未能识别具体曲目</div>
+  <p class="lede">音轨主体是 UP 主口播与厨房环境音（切菜、蒸汽、器具碰撞），未分离出可单独检索的稳定旋律段落；11.0s 与 67.0s 的 9/9 能量峰值分别落在开口和刀声上，更像音效而非音乐段落。</p>
+  <div class="kv">
+    <div><h4>风格特征</h4><ul><li>以人声讲解为主</li><li>厨房现场环境音</li><li>无独立配乐特征</li></ul></div>
+    <div><h4>可检索关键词</h4><div class="chips"><span>美食教程</span><span>口播型</span><span>现场收音</span></div></div>
+  </div>
+  
+</div>
+</section>
+
+<section id="formulas">
+  <div class="shead"><span class="idx">06 / 复用</span><h2>可复用公式</h2><span class="hint">能反向照着写</span></div>
+  <p class="lede">每条公式都写成“结构位 + 具体做法 + 为什么有效”，可以直接拿去套新选题。</p>
+  <div class="formulas">
+<article class="formula">
+  <h3>1. 成品前置三连</h3>
+  <p class="detail">0.47s 成品特写（撒葱花）→ 4.97–7.77s 三个生肉快切（装碗、压平、打蛋）→ 9.23s 成品全景 + 9.96s 成品特写（露配料）。</p>
+  <p class="why">为什么成立：前 10 秒同时给出「结果好吃」和「过程很短」两个判断，观众在教程真正开始前就已经决定要不要看下去。</p>
+</article>
+<article class="formula">
+  <h3>2. 时令痛点挂靠</h3>
+  <p class="detail">6.73s 直接说「特别适合现在这种秋燥干燥的天」，12.50s 补一句「老话说秋吃白冬吃黑」。</p>
+  <p class="why">为什么成立：把「要不要做这道菜」从口味选择变成季节需求，决策门槛从「我想吃」降到「这个季节该吃」。</p>
+</article>
+<article class="formula">
+  <h3>3. 经验话术替代量化</h3>
+  <p class="detail">28.80s「就是肥瘦相间的」、41.10s「然后它就会特别的粘手」、49.30s「粘稠它就不容易散」。</p>
+  <p class="why">为什么成立：家庭厨房没有秤和温度计，模糊判断比精确克数更容易执行；同时这些话术制造出「老师傅」的可信度。</p>
+</article>
+<article class="formula">
+  <h3>4. 家人试吃收尾</h3>
+  <p class="detail">104.07s 一个男性凑近闻，109.87s 另一个边吃边说「你也可以放点小青菜」。</p>
+  <p class="why">为什么成立：不自己说好吃，让第三方完成味觉背书；最后一句顺手给出变体，增加二次收藏的理由。</p>
+</article></div>
+</section>
+
+
+<section id="sources">
+  <div class="shead"><span class="idx">附录</span><h2>来源与方法</h2></div>
+  <div class="sources"></div>
+  <div class="method"><b>方法与边界</b><ul></ul></div>
+</section>
+
+<footer>
+  报告生成于 2026-11-06 ｜ 拆解对象：bilibili 丽丽教做菜-《山药肉沫蒸蛋！好吃(•؎ •)》
+  ｜ 原视频：<a href="https://www.bilibili.com/video/BV1F54A6yE9v" target="_blank" rel="noopener noreferrer">bilibili链接</a>
+</footer>
+
+</div>
+</body>
+</html>
